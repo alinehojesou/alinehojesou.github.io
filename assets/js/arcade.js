@@ -15,35 +15,35 @@
 
   /* ---------------- strings ---------------- */
   var T = PT ? {
-    hint: 'psiu — o site não acaba aqui. Continua descendo <b>↓</b>',
+    hint: 'psiu — o site não acaba aqui. Continue descendo <b>↓</b>',
     lvl: 'Fase bônus · você achou', h2: 'Boas-vindas ao <em>futuro</em>',
-    sub: 'A internet de amanhã, do jeitinho que a gente imaginava em 1999. Escolhe um CD, os jogos são por conta da casa.',
-    snd: ['Som: não', 'Som: sim'], screen: 'Tela do jogo', discs: 'CDs de jogos',
+    sub: 'A internet de amanhã, do jeitinho que a gente imaginava em 1999. Escolha um CD: os jogos são por conta da casa.',
+    snd: ['Som: off', 'Som: on'], screen: 'Tela do jogo', discs: 'CDs de jogos',
     keys: 'Setas ou WASD movem · Espaço = A · X = B · P = start', sel: 'Select', start: 'Start',
     top: '↑ Voltar pro portfólio', made: 'Feito à mão em Florianópolis · os recordes ficam só neste navegador',
     ready: 'Pronto.', pick: 'Escolha um CD aqui embaixo, ou use ◀ ▶ e o botão A.',
     loading: 'Carregando', ok: 'OK', mem: 'Memória: 640K — mais que suficiente',
     pressA: coarse ? 'Toque em A pra começar' : 'Aperte A ou Espaço pra começar',
-    over: 'Fim de jogo', win: 'Você venceu!', score: 'Pontos', rec: 'Recorde', newRec: 'Novo recorde!', again: 'A = de novo · B = menu',
+    over: 'Fim de jogo', win: 'Você venceu!', score: 'Pontos', rec: 'Recorde', newRec: 'Novo recorde!', again: 'A = jogar de novo · B = menu',
     paused: 'Pausado', cont: 'A = continuar · B = menu',
     lives: 'Vidas', lvlS: 'Fase', noRec: 'sem recorde', moves: 'jogadas', soon: 'em breve',
     g: {
       maze: ['Caça-Pixel', 'Coma todos os pixels e fuja dos bugs. O café vira o jogo.', 'Setas/WASD ou deslize na tela'],
       run: ['Corre que é Prazo', 'Pule os bugs e se abaixe pros e-mails de última hora.', 'Espaço/↑ pula · ↓ abaixa · toque pra pular'],
-      mem: ['Memória do Portfólio', 'Ache os pares de projetos reais do meu arquivo.', 'Clique em duas cartas · setas + A também'],
+      mem: ['Memória do Portfólio', 'Encontre os pares de projetos reais do meu arquivo.', 'Clique em duas cartas · setas + A também'],
       snake: ['Cobrinha 99', 'O clássico do celular tijolão. Cada mordida é uma skill nova.', 'Setas/WASD ou deslize · não bata na parede'],
-      pet: ['Pixo', 'Um bichinho virtual que mora neste site. Não esquece de dar comida.', '◀ ▶ escolhe · A faz']
+      pet: ['Pixo', 'Um bichinho virtual que mora neste site. Não esqueça de dar comida pra ele.', '◀ ▶ escolhe · A confirma']
     },
     memWin: function (m, s) { return 'Todos os pares em ' + m + ' jogadas e ' + s + 's.'; },
     memSee: 'Esses projetos estão no arquivo ↑', memRec: function (m) { return 'Recorde ' + m + ' jogadas'; },
-    skills: ['Figma', 'Webflow', 'WordPress', 'HubSpot', 'Branding', 'Landing pages', 'E-mail marketing', 'Decks de vendas', 'eBooks', 'Campanhas', 'IA no fluxo', 'Social media', 'Eventos', 'Design systems', 'Liderança'],
+    skills: ['Figma', 'Webflow', 'WordPress', 'HubSpot', 'Branding', 'Landing pages', 'E-mail marketing', 'Decks de vendas', 'eBooks', 'Campanhas', 'IA no processo', 'Social media', 'Eventos', 'Design systems', 'Liderança'],
     pet: {
       bars: ['Comida', 'Diversão', 'Energia'], acts: ['Comer', 'Brincar', 'Dormir', 'Carinho'], wake: 'Acordar',
       name: 'Dê um nome pro seu bichinho', namePh: 'PIXO', adopt: 'Adotar', age: function (d) { return d < 1 ? 'recém-chegado' : d === 1 ? '1 dia' : d + ' dias'; },
       notYet: 'ainda não adotado', feed: 'Nham! Pão de queijo.', full: 'Tô cheio, valeu!', play: 'Uhuu! Mais uma!', tired: 'Tô cansado demais…',
       sleep: 'Boa noite…', woke: 'Bom dia!', pet: 'Adorei o carinho ♥', shh: 'Shhh, tá dormindo.', hungry: 'Tô com fome…', bored: 'Bora brincar?', sleepy: 'Que soninho…', hi: function (n) { return 'Oi! Eu sou ' + n + '.'; }, back: function (n) { return n + ' sentiu sua falta!'; }
     },
-    ss: [coarse ? 'Protetor de tela · toque pra voltar' : 'Protetor de tela · mexe o mouse pra voltar', 'Cantinhos acertados'], open: 'aberta a novas vagas ✦'
+    ss: [coarse ? 'Protetor de tela · toque pra voltar' : 'Protetor de tela · mexa o mouse pra voltar', 'Cantinhos acertados'], open: 'aberta a novas vagas ✦'
   } : {
     hint: 'psst — the site doesn’t end here. Keep scrolling <b>↓</b>',
     lvl: 'Bonus level · you found it', h2: 'Welcome to the <em>future</em>',
