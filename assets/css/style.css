@@ -439,3 +439,6 @@ dialog::backdrop{background:rgba(17,17,17,.86)}
 .dh{position:absolute;left:0;right:0;top:calc(var(--dy) - 4.5%);height:9%;cursor:pointer;z-index:2}
 .dh-ring{position:absolute;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:2px solid var(--orange);opacity:0;transition:opacity .15s,left .12s;pointer-events:none}
 .dh:hover .dh-ring{opacity:1}
+
+/* about: text fills its column so it reads as continuous prose (Dec 2026) */
+.about-p{font-size:clamp(18px,1.6vw,24px);line-height:1.38;max-width:none;text-wrap:pretty}
