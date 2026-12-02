@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <script>(function(){try{document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(a)try{localStorage.setItem('lang',/^pt/i.test(a.getAttribute('hreflang'))?'pt':'en')}catch(_){}},true)}catch(_){}})();(function(){var s=null;try{s=localStorage.getItem('lang')}catch(_){}if(s==='en')return;var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(_){}var br=s==='pt'||/^(America\/(Noronha|Belem|Fortaleza|Recife|Araguaina|Maceio|Bahia|Sao_Paulo|Campo_Grande|Cuiaba|Santarem|Porto_Velho|Boa_Vista|Manaus|Eirunepe|Rio_Branco)$|Brazil\/)/.test(tz);var inside=!!document.referrer&&document.referrer.indexOf(location.origin+'/')===0;var bot=/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent);if(br&&(s==='pt'||!inside)&&!bot){window.__lr=1;var d=document.documentElement;d.style.visibility='hidden';setTimeout(function(){d.style.visibility=''},3000);location.replace('pt/'+location.search+location.hash)}})();</script>
 <!-- Google Analytics (GA4) + Google Tag Manager -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-J86SF5BR2J"></script>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TVB2PXB4"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  if(!window.__lr)gtag('config', 'G-J86SF5BR2J');
+(function(){var w=window,d=document,q=location.search,on=/[?&]nao-contar(?:[=&]|$)/.test(q),off=/[?&]contar(?:[=&]|$)/.test(q),n=false;
+try{if(on)localStorage.setItem('notrack','1');if(off)localStorage.removeItem('notrack');n=localStorage.getItem('notrack')==='1'}catch(_){}
+w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments)};
+if(!n){['https://www.googletagmanager.com/gtag/js?id=G-J86SF5BR2J','https://www.googletagmanager.com/gtm.js?id=GTM-TVB2PXB4'].forEach(function(u){var s=d.createElement('script');s.async=true;s.src=u;d.head.appendChild(s)});w.gtag('js',new Date());if(!w.__lr)w.gtag('config','G-J86SF5BR2J')}
+if((on||off)&&!w.__lr){try{history.replaceState(null,'',location.pathname+location.hash)}catch(_){}
+d.addEventListener('DOMContentLoaded',function(){var pt=/^pt/i.test(d.documentElement.lang),t=d.createElement('div');t.setAttribute('role','status');t.textContent=on?(pt?'Analytics desligado neste navegador ✓':'Analytics off in this browser ✓'):(pt?'Analytics ligado de novo neste navegador':'Analytics back on in this browser');t.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:99999;background:#111;color:#fbfaf4;font:600 14px/1.2 system-ui,sans-serif;padding:12px 18px;border-radius:99px;white-space:nowrap';d.body.appendChild(t);setTimeout(function(){t.remove()},4000)})}})();
 </script>
 <!-- End Google Tag Manager -->
 <meta name="google-site-verification" content="I-gGxGEXdivBfOB4JiU8xKTFjiCUjBI_UH9YMmNfj4s">
