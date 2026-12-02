@@ -2,6 +2,7 @@
 <html lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
+<script>(function(){try{document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(a)try{localStorage.setItem('lang',/^pt/i.test(a.getAttribute('hreflang'))?'pt':'en')}catch(_){}},true)}catch(_){}})();(function(){var s=null;try{s=localStorage.getItem('lang')}catch(_){}if(s==='en')return;var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(_){}var br=s==='pt'||/^(America\/(Noronha|Belem|Fortaleza|Recife|Araguaina|Maceio|Bahia|Sao_Paulo|Campo_Grande|Cuiaba|Santarem|Porto_Velho|Boa_Vista|Manaus|Eirunepe|Rio_Branco)$|Brazil\/)/.test(tz);var inside=!!document.referrer&&document.referrer.indexOf(location.origin+'/')===0;var bot=/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent);if(br&&(s==='pt'||!inside)&&!bot){window.__lr=1;var d=document.documentElement;d.style.visibility='hidden';setTimeout(function(){d.style.visibility=''},3000);location.replace('pt/'+location.search+location.hash)}})();</script>
 <!-- Google Analytics (GA4) + Google Tag Manager -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-J86SF5BR2J"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TVB2PXB4"></script>
@@ -9,7 +10,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-J86SF5BR2J');
+  if(!window.__lr)gtag('config', 'G-J86SF5BR2J');
 </script>
 <!-- End Google Tag Manager -->
 <meta name="google-site-verification" content="I-gGxGEXdivBfOB4JiU8xKTFjiCUjBI_UH9YMmNfj4s">

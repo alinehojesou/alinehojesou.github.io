@@ -2,6 +2,7 @@
 <html lang="pt-BR" class="no-js">
 <head>
 <meta charset="utf-8">
+<script>(function(){try{document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[hreflang]');if(a)try{localStorage.setItem('lang',/^pt/i.test(a.getAttribute('hreflang'))?'pt':'en')}catch(_){}},true)}catch(_){}})();</script>
 <!-- Google Analytics (GA4) + Google Tag Manager -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-J86SF5BR2J"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TVB2PXB4"></script>
@@ -9,7 +10,7 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-J86SF5BR2J');
+  if(!window.__lr)gtag('config', 'G-J86SF5BR2J');
 </script>
 <!-- End Google Tag Manager -->
 <meta name="google-site-verification" content="I-gGxGEXdivBfOB4JiU8xKTFjiCUjBI_UH9YMmNfj4s">
