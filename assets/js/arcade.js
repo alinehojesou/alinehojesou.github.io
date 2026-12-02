@@ -150,7 +150,7 @@
   var main = doc.querySelector('main') || doc.body;
   var foot = doc.querySelector('.foot');
   if (foot) {
-    var hint = doc.createElement('a'); hint.className = 'arc-hint mono'; hint.href = '#arcade'; hint.innerHTML = T.hint; foot.appendChild(hint);
+    var hint = doc.createElement('a'); hint.className = 'arc-hint mono'; hint.href = '#arcade'; hint.innerHTML = T.hint; foot.insertBefore(hint, foot.firstChild);
   }
   var ORDER = ['maze', 'run', 'mem', 'snake', 'pet'];
   function avail() { return ORDER.filter(function (id) { return !!GAMES[id]; }); }

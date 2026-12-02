@@ -3,8 +3,7 @@
    Theme: the future as we pictured it in 1999 — translucent candy
    plastic, chrome, bubble buttons, wireframe globe, CD-ROMs.
    ============================================================ */
-.contact{padding-bottom:0}
-.arc-hint{display:flex;align-items:center;justify-content:center;gap:12px;margin:clamp(40px,5vw,72px) auto 0;padding:14px 0 26px;color:var(--lime)!important;text-decoration:none;font-size:12px;letter-spacing:.12em;text-transform:uppercase;width:max-content;max-width:100%}
+.arc-hint{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 auto clamp(28px,4vw,56px);padding:10px 18px;border:1.5px solid currentColor;border-radius:99px;color:var(--lime)!important;text-decoration:none;font-size:12px;letter-spacing:.12em;text-transform:uppercase;width:max-content;max-width:100%}
 .arc-hint b{display:inline-block;animation:arc-bob 1.4s ease-in-out infinite}
 .arc-hint:hover{color:var(--orange)!important}
 @keyframes arc-bob{50%{translate:0 6px}}
