@@ -15,6 +15,10 @@ w.dataLayer=w.dataLayer||[];w.gtag=function(){w.dataLayer.push(arguments)};
 if(!n){['https://www.googletagmanager.com/gtag/js?id=G-J86SF5BR2J','https://www.googletagmanager.com/gtm.js?id=GTM-TVB2PXB4'].forEach(function(u){var s=d.createElement('script');s.async=true;s.src=u;d.head.appendChild(s)});w.gtag('js',new Date());if(!w.__lr)w.gtag('config','G-J86SF5BR2J')}
 if((on||off)&&!w.__lr){try{history.replaceState(null,'',location.pathname+location.hash)}catch(_){}
 d.addEventListener('DOMContentLoaded',function(){var pt=/^pt/i.test(d.documentElement.lang),t=d.createElement('div');t.setAttribute('role','status');t.textContent=on?(pt?'Analytics desligado neste navegador ✓':'Analytics off in this browser ✓'):(pt?'Analytics ligado de novo neste navegador':'Analytics back on in this browser');t.style.cssText='position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:99999;background:#111;color:#fbfaf4;font:600 14px/1.2 system-ui,sans-serif;padding:12px 18px;border-radius:99px;white-space:nowrap';d.body.appendChild(t);setTimeout(function(){t.remove()},4000)})}})();
+(function(){var d=document,w=window;
+function where(a){if(a.closest('.dock'))return 'dock';if(a.closest('footer,.foot'))return 'footer';if(a.closest('header'))return 'header';if(a.closest('.hero'))return 'hero';var s=a.closest('section[id],div[id],aside[id]');return s?s.id:'page'}
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||!w.gtag)return;var h=a.getAttribute('href')||'',n=/^mailto:/i.test(h)?'email_click':/\.pdf(?:[?#]|$)/i.test(h)?'cv_download':/linkedin\.com/i.test(h)?'linkedin_click':/behance\.net/i.test(h)?'behance_click':'';if(n)w.gtag('event',n,{link_location:where(a),page_language:d.documentElement.lang})},true);
+d.addEventListener('submit',function(e){if(w.gtag&&e.target.closest('#contact,.contact'))w.gtag('event','contact_form_submit',{page_language:d.documentElement.lang})},true)})();
 </script>
 <!-- End Google Tag Manager -->
 <meta name="google-site-verification" content="I-gGxGEXdivBfOB4JiU8xKTFjiCUjBI_UH9YMmNfj4s">
