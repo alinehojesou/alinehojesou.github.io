@@ -18,7 +18,8 @@ d.addEventListener('DOMContentLoaded',function(){var pt=/^pt/i.test(d.documentEl
 (function(){var d=document,w=window;
 function where(a){if(a.closest('.dock'))return 'dock';if(a.closest('footer,.foot'))return 'footer';if(a.closest('header'))return 'header';if(a.closest('.hero'))return 'hero';var s=a.closest('section[id],div[id],aside[id]');return s?s.id:'page'}
 d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||!w.gtag)return;var h=a.getAttribute('href')||'',n=/^mailto:/i.test(h)?'email_click':/\.pdf(?:[?#]|$)/i.test(h)?'cv_download':/linkedin\.com/i.test(h)?'linkedin_click':/behance\.net/i.test(h)?'behance_click':'';if(n)w.gtag('event',n,{link_location:where(a),page_language:d.documentElement.lang})},true);
-d.addEventListener('submit',function(e){if(w.gtag&&e.target.closest('#contact,.contact'))w.gtag('event','contact_form_submit',{page_language:d.documentElement.lang})},true)})();
+d.addEventListener('submit',function(e){if(w.gtag&&e.target.closest('#contact,.contact'))w.gtag('event','contact_form_submit',{page_language:d.documentElement.lang})},true);
+d.addEventListener('copy',function(){try{if(w.gtag&&/@/.test(String(w.getSelection()||'')))w.gtag('event','email_copy',{page_language:d.documentElement.lang})}catch(_){}})})();
 </script>
 <!-- End Google Tag Manager -->
 <meta name="google-site-verification" content="I-gGxGEXdivBfOB4JiU8xKTFjiCUjBI_UH9YMmNfj4s">
