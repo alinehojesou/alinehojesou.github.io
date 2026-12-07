@@ -15,7 +15,7 @@
 })();
 
 (function(){
-  var vids=[].slice.call(document.querySelectorAll('.strip video'));
+  var vids=[].slice.call(document.querySelectorAll('.strip video, .bts video'));
   vids.forEach(function(v){v.preload='metadata';});
   if(!('IntersectionObserver' in window)||!vids.length)return;
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
