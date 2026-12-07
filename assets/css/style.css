@@ -444,7 +444,7 @@ dialog::backdrop{background:rgba(17,17,17,.86)}
 .about-p{font-size:clamp(18px,1.6vw,24px);line-height:1.38;max-width:none;text-wrap:pretty}
 
 /* ===== Dec 2026: section colours from version G + case cards + case pages ===== */
-:root{--sky:#BCDDF5;--gblue:#2C5CB0;--gpink:#EC9DC0;--gink:#151413;--butter:#F6DF78;--paper:#F4F1EA}
+:root{--sky:#BCDDF5;--gblue:#1479ff;--gpink:#EC9DC0;--gink:#151413;--butter:#e2e800;--paper:#F4F1EA}
 .wall-sky .logos{padding-bottom:clamp(48px,6vw,96px)}
 .wall-paper,body.case-page{background-color:var(--paper);background-image:radial-gradient(rgba(20,19,17,.075) 1px,transparent 1.3px);background-size:24px 24px}
 #work{background:var(--gblue) radial-gradient(1100px 620px at 18% 0%,rgba(255,255,255,.09),transparent 62%) no-repeat;padding-bottom:clamp(80px,11vw,180px)}
