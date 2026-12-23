@@ -66,7 +66,7 @@ window.__future = function (H) {
   const discs = H.ORDER.map(id => { const g = new Mesh(discGeo, discMat(H.DISC_C[id], H.ICONS[id], H.T.g[id][0])); g.userData = { id, hot: 0, spin: 0, y: 0 }; g.visible = false; scene.add(g); return g; });
 
   /* ---------- the console ---------- */
-  const LOOK = { base: ['#ff5a1f', '#e2e800', '#0a74ff'], surf: ['#ffb1ea', '#1479ff', '#e2e800'], focus: ['#fffaf0', '#ff5a1f', '#e2e800'], maze: ['#ff5a1f', '#ffb1ea', '#0a74ff'], run: ['#0a74ff', '#e2e800', '#e2e800'], mem: ['#e2e800', '#ff5a1f', '#ff5a1f'], snake: ['#ffb1ea', '#0a74ff', '#0a74ff'], pet: ['#0a74ff', '#ffb1ea', '#ffb1ea'] };
+  const LOOK = { base: ['#ff5a1f', '#e2e800', '#0a74ff'], surf: ['#ffb1ea', '#1479ff', '#e2e800'], focus: ['#fffaf0', '#ff5a1f', '#e2e800'], maze: ['#ff5a1f', '#ffb1ea', '#0a74ff'], run: ['#0a74ff', '#e2e800', '#e2e800'], mem: ['#e2e800', '#ff5a1f', '#ff5a1f'], snake: ['#ffb1ea', '#0a74ff', '#0a74ff'], cards: ['#ffb1ea', '#1479ff', '#e2e800'] };
   const phys = o => new MeshPhysicalMaterial(Object.assign({ roughness: .22, clearcoat: 1, clearcoatRoughness: .08 }, o));
   const M = {
     back: phys({ color: '#ff5a1f' }), front: phys({ color: '#ff5a1f', transparent: true, opacity: .7, roughness: .12, side: DoubleSide, depthWrite: true }),

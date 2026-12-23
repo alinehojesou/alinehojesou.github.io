@@ -9,6 +9,7 @@
   var PT = /^pt/i.test(root.lang || '');
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var coarse = matchMedia('(pointer: coarse)').matches;
+  var SERIF = 'Serif, Georgia, serif';
   var EMAIL = (window.SITE && window.SITE.email) || 'hojesoualine@gmail.com';
   var W = 640, H = 480;
   var C = { bg: '#fbfaf4', ink: '#111', orange: '#ff5a1f', blue: '#1479ff', peach: '#ffa76f', pink: '#ffb1ea', lime: '#e2e800', sky: '#6fc3ff', navy: '#0b2a8f', white: '#fff' };
@@ -32,18 +33,16 @@
       focus: ['Modo Foco', 'Atire nas notificações antes que elas acabem com o teu foco.', coarse ? 'Arraste pra mover e atirar' : 'Mova o mouse · segure o clique pra atirar'],
       maze: ['Caça-Pixel', 'Coma todos os pixels e fuja dos bugs. O café vira o jogo.', coarse ? 'Deslize na tela ou use o direcional' : 'O cursor segue o teu mouse · ou setas/WASD'],
       run: ['Corre que é Prazo', 'Pule os bugs e se abaixe pros e-mails de última hora.', coarse ? 'Toque pra pular · segure embaixo pra abaixar' : 'Clique pula · segure na parte de baixo pra abaixar'],
-      mem: ['Memória do Portfólio', 'Encontre os pares de projetos reais do meu arquivo.', coarse ? 'Toque em duas cartas' : 'Clique em duas cartas'],
+      mem: ['Memória do Portfólio', 'Quatro fases de pares com projetos reais do meu arquivo.', coarse ? 'Toque em duas cartas' : 'Clique em duas cartas'],
       snake: ['Cobrinha 99', 'O clássico do celular tijolão. Cada mordida é uma skill nova.', coarse ? 'Deslize na tela · não bata na parede' : 'A cobrinha segue o teu mouse · não bata na parede'],
-      pet: ['Pixo', 'Um bichinho virtual que mora neste site. Não esqueça de dar comida pra ele.', 'Clique nos botões da tela']
+      cards: ['Haja Paciência', 'Quatro projetos, um baralho. Leve cada um do briefing até o ar.', coarse ? 'Toque na carta ou arraste pro lugar' : 'Arraste as cartas · ou clique que elas acham o lugar']
     },
-    memWin: function (m, s) { return 'Todos os pares em ' + m + ' jogadas e ' + s + 's.'; },
-    memSee: 'Esses projetos estão no arquivo ↑', memRec: function (m) { return 'Recorde ' + m + ' jogadas'; },
+    memWin: function (m) { return '4 fases em ' + m + ' jogadas.'; }, memLv: [['Fase 1', '6 pares'], ['Fase 2', '8 pares'], ['Fase 3', 'o cliente troca as cartas de lugar'], ['Fase 4', 'prazo apertado: 90 segundos']], memSwap: 'O cliente trocou tudo!',
+    memSee: 'Esses projetos estão no arquivo ↑',
     skills: ['Figma', 'Webflow', 'WordPress', 'HubSpot', 'Branding', 'Landing pages', 'E-mail marketing', 'Decks de vendas', 'eBooks', 'Campanhas', 'IA no processo', 'Social media', 'Eventos', 'Design systems', 'Liderança'],
-    pet: {
-      bars: ['Comida', 'Diversão', 'Energia'], acts: ['Comer', 'Brincar', 'Dormir', 'Carinho'], wake: 'Acordar',
-      name: 'Dê um nome pro seu bichinho', namePh: 'PIXO', adopt: 'Adotar', age: function (d) { return d < 1 ? 'recém-chegado' : d === 1 ? '1 dia' : d + ' dias'; },
-      notYet: 'ainda não adotado', feed: 'Nham! Pão de queijo.', full: 'Tô cheio, valeu!', play: 'Uhuu! Mais uma!', tired: 'Tô cansado demais…',
-      sleep: 'Boa noite…', woke: 'Bom dia!', pet: 'Adorei o carinho ♥', shh: 'Shhh, tá dormindo.', hungry: 'Tô com fome…', bored: 'Bora brincar?', sleepy: 'Que soninho…', hi: function (n) { return 'Oi! Eu sou ' + n + '.'; }, back: function (n) { return n + ' sentiu sua falta!'; }
+    cards: {
+      go: ['Do briefing até o ar!', 'Fase 2: cartas viradas', 'Fase 3: o cliente voltou'], suits: ['Marca', 'Site', 'Social', 'Evento'], steps: ['Briefing', 'Ideia', 'Layout', 'Ajuste', 'Final', 'Final_v2', 'No ar!'], liveS: 'No ar!',
+      live: function (n) { return n + ' no ar!'; }, oops: ['O cliente mudou de ideia…', 'Só mais um ajustezinho…'], undo: 'Desfazer', deal: 'Nova mão', rule: 'Nas colunas: do 7 ao 1, sem repetir a cor', win: function (m) { return '12 projetos no ar em ' + m + ' jogadas.'; }
     },
     ss: [coarse ? 'Toque pra voltar' : 'Mexa o mouse pra voltar', 'Cantinhos acertados'], open: 'aberta a novas vagas ✦'
   } : {
@@ -64,18 +63,16 @@
       focus: ['Focus Mode', 'Shoot the notifications before they wreck your focus.', coarse ? 'Drag to move and shoot' : 'Move the mouse · hold the click to shoot'],
       maze: ['Pixel Hunt', 'Eat every pixel and dodge the bugs. Coffee turns the tables.', coarse ? 'Swipe or use the d-pad' : 'The cursor follows your mouse · or arrows/WASD'],
       run: ['Deadline Dash', 'Jump the bugs, duck the last-minute emails.', coarse ? 'Tap to jump · hold the bottom to duck' : 'Click to jump · hold the bottom of the screen to duck'],
-      mem: ['Portfolio Memory', 'Match pairs of real projects from my archive.', coarse ? 'Tap two cards' : 'Click two cards'],
+      mem: ['Portfolio Memory', 'Four levels of pairs, all real projects from my archive.', coarse ? 'Tap two cards' : 'Click two cards'],
       snake: ['Snake 99', 'The brick-phone classic. Every bite is a new skill.', coarse ? 'Swipe the screen · mind the walls' : 'The snake follows your mouse · mind the walls'],
-      pet: ['Pixo', 'A virtual pet that lives on this site. Don’t forget to feed it.', 'Click the buttons on the screen']
+      cards: ['Client Patience', 'Four projects, one deck. Take each one from brief to live.', coarse ? 'Tap a card, or drag it into place' : 'Drag the cards · or click and they find their spot']
     },
-    memWin: function (m, s) { return 'All pairs in ' + m + ' moves and ' + s + 's.'; },
-    memSee: 'These projects live in the archive ↑', memRec: function (m) { return 'Record ' + m + ' moves'; },
+    memWin: function (m) { return '4 levels in ' + m + ' moves.'; }, memLv: [['Level 1', '6 pairs'], ['Level 2', '8 pairs'], ['Level 3', 'the client swaps the cards around'], ['Level 4', 'tight deadline: 90 seconds']], memSwap: 'The client moved things!',
+    memSee: 'These projects live in the archive ↑',
     skills: ['Figma', 'Webflow', 'WordPress', 'HubSpot', 'Branding', 'Landing pages', 'Email marketing', 'Sales decks', 'eBooks', 'Campaigns', 'AI in the flow', 'Social media', 'Events', 'Design systems', 'Team lead'],
-    pet: {
-      bars: ['Food', 'Fun', 'Energy'], acts: ['Feed', 'Play', 'Sleep', 'Pet'], wake: 'Wake',
-      name: 'Name your pet', namePh: 'PIXO', adopt: 'Adopt', age: function (d) { return d < 1 ? 'brand new' : d === 1 ? '1 day old' : d + ' days old'; },
-      notYet: 'not adopted yet', feed: 'Yum! A cheese bread.', full: 'I’m full, thanks!', play: 'Wheee! Again!', tired: 'Too tired…',
-      sleep: 'Good night…', woke: 'Good morning!', pet: 'Loved that ♥', shh: 'Shh, it’s sleeping.', hungry: 'I’m hungry…', bored: 'Wanna play?', sleepy: 'So sleepy…', hi: function (n) { return 'Hi! I’m ' + n + '.'; }, back: function (n) { return n + ' missed you!'; }
+    cards: {
+      go: ['From brief to live!', 'Level 2: face-down cards', 'Level 3: the client is back'], suits: ['Brand', 'Website', 'Social', 'Event'], steps: ['Brief', 'Idea', 'Layout', 'Tweaks', 'Final', 'Final_v2', 'Live!'], liveS: 'Live!',
+      live: function (n) { return n + ' is live!'; }, oops: ['The client changed their mind…', 'Just one tiny tweak…'], undo: 'Undo', deal: 'New hand', rule: 'Columns run 7 to 1, never the same color twice', win: function (m) { return '12 projects live in ' + m + ' moves.'; }
     },
     ss: [coarse ? 'Tap to come back' : 'Move the mouse to come back', 'Corners hit'], open: 'open to new roles ✦'
   };
@@ -146,7 +143,7 @@
     run: ['...KKKK...', '....KK....', '..KKKKKK..', '.KWWWWWWK.', 'KWWWKWWWWK', 'KWWWKWWWWK', 'KWWWKKKWWK', 'KWWWWWWWWK', '.KWWWWWWK.', '..KKKKKK..'],
     mem: ['KKKKKK....', 'KSSSSK....', 'KSKKKKKK..', 'KSKWWWWK..', 'KSKWOOWK..', 'KKKWOOWK..', '..KWWWWK..', '..KKKKKK..'],
     snake: ['..........', 'KKKKKKKK..', '.......K..', '..KKKKKK..', '..K.......', '..KKKKKKKO', '..........'],
-    pet: ['....OO....', '.....K....', '..KKKKKK..', '.KLLLLLLK.', 'KLWKLLWKLK', 'KLKKLLKKLK', 'KLLLKKLLLK', '.KLLLLLLK.', '..KK..KK..']
+    cards: ['..KKKKKK..', '.KPPPPPK..', '.KPKPPPKKK', '.KPPPPPKLK', '.KPPKPPKLK', '.KPKKKPKLK', '.KPPKPPKLK', '.KPPPPPKLK', '.KPPPKPKLK', '.KPPPPPKLK', '..KKKKKKK.']
   };
 
   /* ============================================================
@@ -158,9 +155,9 @@
   if (foot) {
     var hint = doc.createElement('a'); hint.className = 'arc-hint mono'; hint.href = '#arcade'; hint.innerHTML = T.hint; foot.insertBefore(hint, foot.firstChild);
   }
-  var ORDER = ['focus', 'surf', 'maze', 'run', 'mem', 'snake', 'pet'];
+  var ORDER = ['focus', 'surf', 'cards', 'maze', 'mem', 'run', 'snake'];
   function avail() { return ORDER.filter(function (id) { return !!GAMES[id]; }); }
-  var DISC_C = { surf: '#fbfaf4', focus: C.blue, maze: C.lime, run: C.orange, mem: C.pink, snake: '#9cc6ff', pet: C.peach };
+  var DISC_C = { surf: '#fbfaf4', focus: C.blue, maze: C.lime, run: C.orange, mem: C.pink, snake: '#9cc6ff', cards: C.peach };
   var sparkle = '<svg viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="currentColor"/></svg>';
   var globe = '<svg viewBox="0 0 300 300" fill="none" stroke="currentColor" stroke-width="3"><circle cx="150" cy="150" r="110"/>' +
     '<g><ellipse class="m" cx="150" cy="150" rx="110" ry="110"/><ellipse class="m" cx="150" cy="150" rx="110" ry="110"/><ellipse class="m" cx="150" cy="150" rx="110" ry="110"/><ellipse class="m" cx="150" cy="150" rx="110" ry="110"/></g>' +
@@ -185,7 +182,7 @@
         '<span class="arc-url" aria-hidden="true">http://<b>www.aline.2000</b></span><span class="arc-lights" aria-hidden="true"><i></i><i></i><i></i></span>' +
         '<button type="button" class="arc-btn" data-snd aria-pressed="false"></button></div>' +
       '<div class="arc-bezel"><div class="arc-screen" tabindex="0" role="application" aria-roledescription="game" aria-label="' + esc(T.screen) + '">' +
-        '<canvas width="' + W * 2 + '" height="' + H * 2 + '"></canvas><div class="arc-mem" hidden></div><div class="arc-pet" hidden></div>' +
+        '<canvas width="' + W * 2 + '" height="' + H * 2 + '"></canvas><div class="arc-mem" hidden></div>' +
         '<div class="arc-hud"></div><div class="arc-ov" aria-live="polite"></div><div class="arc-scan" aria-hidden="true"></div></div></div>' +
       '<div class="arc-deck">' +
         '<div class="dpad" role="group" aria-label="D-pad">' + btn('u', 'up', '↑', '▲') + btn('l', 'left', '←', '◀') + btn('r', 'right', '→', '▶') + btn('d', 'down', '↓', '▼') + '</div>' +
@@ -200,7 +197,7 @@
 
   var $ = function (s) { return sec.querySelector(s); };
   var machine = $('.arc-machine'), scr = $('.arc-screen'), cv = $('canvas'), ctx = cv.getContext('2d');
-  var ov = $('.arc-ov'), hud = $('.arc-hud'), memEl = $('.arc-mem'), petEl = $('.arc-pet'), sndBtn = $('[data-snd]');
+  var ov = $('.arc-ov'), hud = $('.arc-hud'), memEl = $('.arc-mem'), sndBtn = $('[data-snd]');
   ctx.scale(2, 2); ctx.imageSmoothingEnabled = false;   // games draw on 640x480, shown at double resolution
 
   function sndLabel() { sndBtn.textContent = T.snd[Snd.on ? 1 : 0]; sndBtn.setAttribute('aria-pressed', Snd.on ? 'true' : 'false'); }
@@ -208,7 +205,7 @@
   sndBtn.addEventListener('click', function () { Snd.on = !Snd.on; store.set('snd', Snd.on); sndLabel(); sfx.blip(); });
 
   /* ---------------- records ---------------- */
-  var HI = store.get('hi', {});
+  var HI = store.get('hi', {}); if (HI.mem < 100) delete HI.mem;   // it used to count moves
   function record(id, val, lower) {
     var old = HI[id], better = val > 0 && (old == null || (lower ? val < old : val > old));
     if (better) { HI[id] = val; store.set('hi', HI); }
@@ -218,8 +215,6 @@
     sec.querySelectorAll('[data-rec]').forEach(function (el) {
       var id = el.getAttribute('data-rec'), v = HI[id], txt;
       if (!GAMES[id]) txt = T.soon;
-      else if (id === 'pet') { var p = store.get('pet', null); txt = p ? p.name + ' · ' + T.pet.age(petAge(p)) : T.pet.notYet; }
-      else if (id === 'mem') txt = v ? T.memRec(v) : T.noRec;
       else txt = v ? T.rec + ' ' + v : T.noRec;
       el.textContent = txt;
     });
@@ -286,12 +281,12 @@
   function demoSet(i) {
     if (X3) {
       var v = avail(); A.demo = null; A.pick = (i + v.length * 9) % v.length; var d = v[A.pick], q = GAMES[d]; A.demo = d; A.dt = 0; A.flip = 0;
-      if (d !== 'pet' && d !== 'mem') { q.init(); q.start(); } memEl.hidden = true; memEl.inert = false; ovHide();
+      if (d !== 'mem') { q.init(); q.start(); } memEl.hidden = true; memEl.inert = false; ovHide();
       sec.querySelectorAll('.disc').forEach(function (b) { b.classList.toggle('pick', b.getAttribute('data-g') === d); }); X3.pick(d); return;
     }
     var av = avail(); demoStop(); A.pick = (i + av.length * 9) % av.length; var id = av[A.pick], g = GAMES[id];
     A.demo = id; A.dt = 0; A.flip = 0; screenMode(g.mode || '');
-    if (id !== 'pet') { g.init(); g.start(); if (id === 'mem') memEl.inert = true; } else hud.innerHTML = '';
+    g.init(); g.start(); if (id === 'mem') memEl.inert = true;
     if (id !== 'mem') { memEl.hidden = true; memEl.inert = false; }
     if (!reduce) { scr.classList.remove('zap'); void scr.offsetWidth; scr.classList.add('zap'); }
     sec.querySelectorAll('.disc').forEach(function (d) { d.classList.toggle('pick', d.getAttribute('data-g') === id); });
@@ -301,30 +296,18 @@
     var g = GAMES[A.demo]; if (!g) { drawAttract(dt); return; }
     A.dt += dt;
     if (A.dt > 9 && !A.hold) { demoSet(A.pick + 1); return; }
-    if (A.demo === 'pet') {
-      ctx.fillStyle = '#ffd9f3'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = '#ffb1ea'; for (var y = 0; y < 6; y++) for (var x = 0; x < 9; x++) ctx.fillRect(x * 80 + (y % 2) * 40 - 10, y * 56 + 14, 8, 8);
-      ctx.fillStyle = C.sky; ctx.fillRect(0, 330, W, 150);
-      var t = A.t, hop = Math.abs(Math.sin(t * 4)) * 70, s = 11, bx = W / 2 - 88 + Math.sin(t * 1.1) * 130, by = 372 - 154 - hop;
-      ctx.fillStyle = 'rgba(17,17,17,.22)'; ctx.beginPath(); ctx.ellipse(bx + 82, 376, 72 - hop * .4, 11, 0, 0, Math.PI * 2); ctx.fill();
-      px(ctx, PIXO, PIXO_PAL, bx, by, s);
-      [[4, 6], [9, 6]].forEach(function (e) { ctx.fillStyle = '#fff'; ctx.fillRect(bx + e[0] * s, by + e[1] * s, s * 2, s * 2); ctx.fillStyle = C.ink; if (t % 3 < .12) { ctx.fillRect(bx + e[0] * s, by + (e[1] + 1) * s, s * 2, s); } else ctx.fillRect(bx + (e[0] + (Math.cos(t * 1.1) > 0 ? 1 : 0)) * s, by + e[1] * s, s, s * 2); });
-      [[6, 9], [8, 9], [7, 10]].forEach(function (c) { ctx.fillStyle = C.ink; ctx.fillRect(bx + c[0] * s, by + c[1] * s, s, s); });
-      [3, 11].forEach(function (c) { ctx.fillStyle = C.pink; ctx.fillRect(bx + c * s, by + 9 * s, s, s); });
-      for (var k = 0; k < 3; k++) { var q = (t * .45 + k / 3) % 1; ctx.globalAlpha = 1 - q; px(ctx, HEART, { K: C.ink, P: C.orange }, bx + 40 + k * 56 + Math.sin(q * 6 + k) * 12, by - 20 - q * 110, 5); } ctx.globalAlpha = 1;
-      return;
-    }
     if (A.demo === 'mem' && X3) { memDemo(dt); return; }
     if (A.demo === 'mem') {
       A.flip -= dt; if (A.flip <= 0) { A.flip = .42; var c = memEl.querySelectorAll('.mc'); if (c.length) { var up = memEl.querySelectorAll('.mc.up'); if (up.length > 5) up[irnd(up.length)].classList.remove('up'); c[irnd(c.length)].classList.add('up'); } }
     } else { if (g.bot) g.bot(); if (A.demo) g.update(dt); g = GAMES[A.demo]; }
-    if (g && A.demo !== 'pet') g.draw(ctx, dt);
+    if (g) g.draw(ctx, dt);
   }
   function toAttract() {
     A.aim = null; scr.classList.remove('steer');
     if (X3) X3.exit();
     if (A.g && A.g.destroy) A.g.destroy();
     A.g = null; A.st = 'attract'; scr.classList.remove('lock');
-    memEl.hidden = true; petEl.hidden = true;
+    memEl.hidden = true;
     sec.querySelectorAll('.disc').forEach(function (d) { d.setAttribute('aria-pressed', 'false'); });
     demoSet(A.pick); kick();
   }
@@ -338,7 +321,7 @@
     clearTimeout(bootTimer);
     A.g = GAMES[id]; A.pick = Math.max(0, avail().indexOf(id)); A.st = 'boot';
     sec.querySelectorAll('.disc').forEach(function (d) { d.setAttribute('aria-pressed', d.getAttribute('data-g') === id ? 'true' : 'false'); });
-    memEl.hidden = true; petEl.hidden = true; setHud(''); scr.classList.remove('lock'); screenMode(A.g.mode || '');
+    memEl.hidden = true; setHud(''); scr.classList.remove('lock'); screenMode(A.g.mode || '');
     if (X3) X3.play();
     track('arcade_select', { game: id });
     try { scr.focus({ preventScroll: true }); } catch (e) { scr.focus(); }
@@ -359,7 +342,7 @@
     if (A.g.noTitle) { start(); return; }
     A.st = 'title';
     var g = T.g[A.g.id], rec = HI[A.g.id];
-    ovShow('<p class="k">' + T.rec + ': ' + (rec ? (A.g.id === 'mem' ? rec + ' ' + T.moves : rec) : T.noRec) + '</p><p class="t"><span>' + esc(g[0]) + '</span></p><p class="d">' + esc(g[1]) + '</p><p class="h">' + esc(g[2]) + '</p><p class="p">' + T.pressA + '</p>', true);
+    ovShow('<p class="k">' + T.rec + ': ' + (rec || T.noRec) + '</p><p class="t"><span>' + esc(g[0]) + '</span></p><p class="d">' + esc(g[1]) + '</p><p class="h">' + esc(g[2]) + '</p><p class="p">' + T.pressA + '</p>', true);
   }
   function start() {
     A.st = 'play'; ovHide(); scr.classList.toggle('steer', !!A.g.steer);
@@ -371,7 +354,7 @@
   function gameOver(score, label, won) {
     if (A.demo) { demoSet(A.pick + 1); return; }
     A.st = 'over'; scr.classList.remove('lock');
-    var lower = A.g.id === 'mem', isNew = record(A.g.id, score, lower);
+    var isNew = record(A.g.id, score);
     ovShow('<p class="k">' + (won ? T.win : T.over) + '</p><p class="s">' + (label || (T.score + ' ' + score)) + '</p>' + (isNew ? '<p class="n">' + T.newRec + '</p>' : '<p class="h">' + T.rec + ' ' + (HI[A.g.id] || 0) + '</p>') + (A.g.extra ? A.g.extra() : '') + '<p class="p">' + T.again + '</p>', true);
     track('arcade_over', { game: A.g.id, score: score });
   }
@@ -447,12 +430,13 @@
   /* mouse and touch on the screen: every game is playable with the pointer alone */
   var sw = null;
   function at(e) { var r = scr.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; }
-  scr.addEventListener('pointermove', function (e) { if (!A.g || !A.g.steer) return; if (e.pointerType === 'mouse') A.aim = at(e); else if (sw && A.g.swipe) { var sx = e.clientX - sw.x, sy = e.clientY - sw.y; if (!sw.done && Math.max(Math.abs(sx), Math.abs(sy)) > 22) { sw.done = true; A.g.input(Math.abs(sx) > Math.abs(sy) ? (sx > 0 ? 'right' : 'left') : (sy > 0 ? 'down' : 'up'), true); } } else if (sw && A.g.trigger) { A.aim = at(e); A.aim.y -= 58; } });
+  scr.addEventListener('pointermove', function (e) { if (A.g && A.g.point) { if (A.st === 'play') { var o = at(e); A.g.point('move', o.x, o.y); } return; } if (!A.g || !A.g.steer) return; if (e.pointerType === 'mouse') A.aim = at(e); else if (sw && A.g.swipe) { var sx = e.clientX - sw.x, sy = e.clientY - sw.y; if (!sw.done && Math.max(Math.abs(sx), Math.abs(sy)) > 22) { sw.done = true; A.g.input(Math.abs(sx) > Math.abs(sy) ? (sx > 0 ? 'right' : 'left') : (sy > 0 ? 'down' : 'up'), true); } } else if (sw && A.g.trigger) { A.aim = at(e); A.aim.y -= 58; } });
   scr.addEventListener('pointerleave', function () { A.aim = null; });
   scr.addEventListener('pointerdown', function (e) {
     if (e.target.closest('button,input,a,form') || e.button > 0) return;
     var q = at(e); sw = { x: e.clientX, y: e.clientY, st: A.st };
-    if (A.st === 'play' && A.g && A.g.swipe && e.pointerType !== 'mouse') { sw.t = true; }
+    if (A.st === 'play' && A.g && A.g.point) { sw.p = true; A.g.point('down', q.x, q.y); try { scr.setPointerCapture(e.pointerId); } catch (x) {} }
+    else if (A.st === 'play' && A.g && A.g.swipe && e.pointerType !== 'mouse') { sw.t = true; }
     else if (A.st === 'play' && A.g && A.g.trigger) { sw.f = true; A.aim = q; if (e.pointerType !== 'mouse') q.y -= 58; A.g.trigger(true, q.y); try { scr.setPointerCapture(e.pointerId); } catch (x) {} }
     else if (A.st === 'play' && A.g && A.g.tapHold) { sw.k = q.y > H * 0.68 ? 'down' : 'a'; A.g.input(sw.k, true); try { scr.setPointerCapture(e.pointerId); } catch (x) {} }
     else if (A.st === 'play' && A.g && A.g.steer && e.pointerType === 'mouse') A.aim = q;
@@ -460,6 +444,7 @@
   var lift = function (e) {
     if (!sw) return;
     var o = sw, dx = e.clientX - o.x, dy = e.clientY - o.y, far = Math.max(Math.abs(dx), Math.abs(dy)) > 24; sw = null;
+    if (o.p) { var z = at(e); if (A.g && A.g.point && A.st === 'play') A.g.point('up', z.x, z.y); return; }
     if (o.t) { if (!o.done && A.g && A.st === 'play') A.g.input('up', true); return; }
     if (o.f) { if (A.g && A.g.trigger) A.g.trigger(false); if (e.pointerType !== 'mouse') A.aim = null; return; }
     if (o.k) { if (A.g && A.g.input) A.g.input(o.k, false); return; }
@@ -647,150 +632,196 @@
   })();
 
   /* ============================================================
-     GAME: PIXO (virtual pet)
+     GAME: CLIENT PATIENCE (solitaire: four projects, from brief to live)
      ============================================================ */
-  var PIXO = [
-    '......OO........',
-    '......OO........',
-    '.......K........',
-    '.....KKKKK......',
-    '...KKLLLLLKK....',
-    '..KLLLLLLLLLK...',
-    '.KLLLLLLLLLLLK..',
-    '.KLLLLLLLLLLLK..',
-    '.KLLLLLLLLLLLK..',
-    '.KLLLLLLLLLLLK..',
-    '.KLLLLLLLLLLLK..',
-    '..KLLLLLLLLLK...',
-    '...KKKLLLKKK....',
-    '...KK.....KK....'
-  ];
-  var PIXO_PAL = { O: C.orange, K: C.ink, L: C.lime };
-  var HEART = ['.KK.KK.', 'KPPKPPK', 'KPPPPPK', '.KPPPK.', '..KPK..', '...K...'];
-  function petAge(p) { return Math.floor((Date.now() - p.born) / 86400000); }
-  var RATE = { h: 0.035, f: 0.028, e: 0.02, eS: 0.25 };
-  function decay(p, secs) {
-    secs = Math.min(secs, 3 * 86400);
-    if (p.sleep) { p.e = clamp(p.e + RATE.eS * secs, 0, 100); p.h = clamp(p.h - RATE.h * 0.5 * secs, 0, 100); p.f = clamp(p.f - RATE.f * 0.3 * secs, 0, 100); if (p.e >= 100) p.sleep = false; }
-    else { p.h = clamp(p.h - RATE.h * secs, 0, 100); p.f = clamp(p.f - RATE.f * secs, 0, 100); p.e = clamp(p.e - RATE.e * secs, 0, 100); }
-  }
-  GAMES.pet = (function () {
-    var g = { id: 'pet', noTitle: true, noPause: true, mode: 'day' }, p = null, sel = 0, x = W / 2, tx = W / 2, face = 1, anim = null, msgT = 0, saveT = 0, idleT = 3, fx = [], ui = {};
-    function save() { if (p) { p.last = Date.now(); store.set('pet', p); } }
-    function say(s) { ui.msg.textContent = s; msgT = 3.2; }
-    function build() {
-      petEl.innerHTML = '<div class="pet-top"><div><b class="pet-name"></b><span class="pet-age"></span></div><div class="pet-bars">' +
-        T.pet.bars.map(function (b) { return '<div class="pet-bar"><em>' + b + '</em><span>' + '<i></i>'.repeat(10) + '</span></div>'; }).join('') + '</div></div>' +
-        '<p class="pet-msg" aria-live="polite"></p><div class="pet-acts">' + T.pet.acts.map(function (a, i) { return '<button type="button" data-i="' + i + '">' + a + '</button>'; }).join('') + '</div>';
-      ui.name = petEl.querySelector('.pet-name'); ui.age = petEl.querySelector('.pet-age'); ui.msg = petEl.querySelector('.pet-msg');
-      ui.bars = petEl.querySelectorAll('.pet-bar'); ui.acts = petEl.querySelectorAll('.pet-acts button');
-      ui.acts.forEach(function (b) { b.addEventListener('click', function (e) { if (e.detail === 0) return; sel = +b.getAttribute('data-i'); act(sel); paint(); }); b.addEventListener('focus', function () { sel = +b.getAttribute('data-i'); paint(); }); });
+  GAMES.cards = (function () {
+    var g = { id: 'cards', mode: 'day', lock: true }, CW = 84, CH = 106, X0 = 22, DX = 102.4, TY = 62, Y0 = 186, BY = 449, N = 7;
+    var SUIT = [C.pink, '#4a9bff', C.lime, '#ff7a45'], BG = ['#fbfaf4', '#cfe6f8', '#ffdcc6'];
+    var DEAL = [{ n: [2, 2, 3, 3, 3, 3], up: 9, oops: 0 }, { n: [2, 3, 3, 4, 4, 4], up: 1, oops: 1 }, { n: [3, 3, 4, 4, 5, 5], up: 1, oops: 2 }];
+    var L = T.cards, P, all, lvl, score, moves, hist, drag, down, hover, cur, idle, toast, toastT, fall, trail, tctx, oops, busy, botT, wob, clean;
+    function col(i) { return X0 + i * DX; }
+    function top(a) { return a[a.length - 1]; }
+    function copy(p) { return p.map(function (a) { return a.map(function (c) { return { s: c.s, r: c.r, up: c.up, id: c.id }; }); }); }
+    /* piles: 0 stock, 1 waste, 2-5 projects, 6-11 columns */
+    function fits(p, c, to) {
+      var t = top(p[to]);
+      if (to < 2) return false;
+      if (to < 6) return c.s === to - 2 && c.r === (t ? t.r + 1 : 1);
+      return !t || (t.up && t.s !== c.s && t.r === c.r + 1);
     }
-    function paint() {
-      if (!p) return;
-      ui.name.textContent = p.name; ui.age.textContent = T.pet.age(petAge(p));
-      [p.h, p.f, p.e].forEach(function (v, i) { var n = Math.ceil(v / 10); ui.bars[i].classList.toggle('low', v < 25); ui.bars[i].querySelectorAll('i').forEach(function (el, j) { el.classList.toggle('f', j < n); }); });
-      ui.acts.forEach(function (b, i) { b.classList.toggle('sel', i === sel); });
-      ui.acts[2].textContent = p.sleep ? T.pet.wake : T.pet.acts[2];
+    function run(a, i) { if (!a[i] || !a[i].up) return false; for (; i < a.length - 1; i++) if (a[i].s === a[i + 1].s || a[i].r !== a[i + 1].r + 1) return false; return true; }
+    function moveIn(p, from, i, to) {
+      if (from === 0) { if (p[0].length) { var d = p[0].pop(); d.up = true; p[1].push(d); } else { p[0] = p[1].reverse(); p[0].forEach(function (c) { c.up = false; }); p[1] = []; } return; }
+      Array.prototype.push.apply(p[to], p[from].splice(i)); var t = top(p[from]); if (t && from > 5) t.up = true;
     }
-    function act(i) {
-      if (!p || anim && anim.lock) return;
-      if (p.sleep && i !== 2) { say(T.pet.shh); sfx.blip(); return; }
-      if (i === 0) { if (p.h > 92) { say(T.pet.full); return; } p.h = clamp(p.h + 28, 0, 100); p.e = clamp(p.e + 2, 0, 100); anim = { k: 'eat', t: 1.4, lock: true }; say(T.pet.feed); sfx.eat(); }
-      else if (i === 1) { if (p.e < 15) { say(T.pet.tired); return; } p.f = clamp(p.f + 25, 0, 100); p.e = clamp(p.e - 8, 0, 100); p.h = clamp(p.h - 4, 0, 100); anim = { k: 'play', t: 2, lock: true }; say(T.pet.play); sfx.jump(); }
-      else if (i === 2) { p.sleep = !p.sleep; say(p.sleep ? T.pet.sleep : T.pet.woke); sfx.blip(); }
-      else { p.f = clamp(p.f + 10, 0, 100); anim = { k: 'love', t: 1.3 }; for (var k = 0; k < 4; k++) fx.push({ x: x + rnd(-50, 50), y: 250 + rnd(-10, 20), v: rnd(40, 70), t: 1.6 }); say(T.pet.pet); sfx.good(); }
-      track('arcade_pet', { action: ['feed', 'play', 'sleep', 'pet'][i] });
-      save(); paint(); paintRecords();
+    /* one sensible move: also plays the demo, gives the hint and proves a deal can be won */
+    function think(p, seen) {
+      var f, i, to, a, c;
+      for (f = 1; f < 12; f++) { if (f > 1 && f < 6) continue; c = top(p[f]); if (c) for (to = 2; to < 6; to++) if (fits(p, c, to)) return [f, p[f].length - 1, to]; }
+      for (f = 6; f < 12; f++) { a = p[f]; for (i = 0; i < a.length; i++) if (run(a, i)) { if (i > 0 && a[i - 1].up) break; for (to = 6; to < 12; to++) if (to !== f && fits(p, a[i], to) && (i > 0 || p[to].length)) return [f, i, to]; break; } }
+      c = top(p[1]); if (c) for (to = 6; to < 12; to++) if (p[to].length && fits(p, c, to)) return [1, p[1].length - 1, to];
+      if (c && c.r > 4) for (to = 6; to < 12; to++) if (!p[to].length) return [1, p[1].length - 1, to];
+      if (p[0].length || p[1].length > 1) return [0, 0, 1];
+      for (f = 6; f < 12; f++) for (i = p[f].length - 1; i > 0; i--) if (run(p[f], i)) for (to = 6; to < 12; to++) if (to !== f && fits(p, p[f][i], to)) return [f, i, to];
+      return null;
     }
-    g.init = function () { p = store.get('pet', null); if (p) decay(p, (Date.now() - p.last) / 1000); build(); petEl.hidden = true; };
-    g.start = function () {
-      if (!p) {
-        A.st = 'name';
-        ovShow('<p class="t"><span>Pixo</span></p><p class="d">' + T.pet.name + '</p><form class="arc-name"><input maxlength="10" aria-label="' + esc(T.pet.name) + '" placeholder="' + T.pet.namePh + '" autocomplete="off"><button type="submit" class="bub">' + T.pet.adopt + '</button></form>', true);
-        var f = ov.querySelector('form'), inp = f.querySelector('input');
-        setTimeout(function () { try { inp.focus({ preventScroll: true }); } catch (e) {} }, 50);
-        f.addEventListener('submit', function (e) {
-          e.preventDefault();
-          var n = (inp.value || '').trim().slice(0, 10) || 'Pixo';
-          p = { name: n, born: Date.now(), last: Date.now(), h: 80, f: 80, e: 90, sleep: false };
-          save(); ovHide(); A.st = 'play'; petEl.hidden = false; paint(); say(T.pet.hi(n)); paintRecords(); sfx.good();
-          try { scr.focus({ preventScroll: true }); } catch (x) {}
-          track('arcade_pet', { action: 'adopt' });
+    function winnable(p) { p = copy(p); for (var k = 0, d = 0; k < 260; k++) { if (won(p)) return true; var m = think(p); if (!m) return false; d = m[0] === 0 ? d + 1 : 0; if (d > 30) return false; moveIn(p, m[0], m[1], m[2]); } return false; }
+    function won(p) { return p[2].length + p[3].length + p[4].length + p[5].length === 4 * N; }
+    function deal() {
+      var D = DEAL[lvl], tries = 0;
+      do {
+        var d = []; for (var s = 0; s < 4; s++) for (var r = 1; r <= N; r++) d.push({ s: s, r: r, up: false, id: s * N + r });
+        shuffle(d); P = []; for (var i = 0; i < 12; i++) P.push([]);
+        D.n.forEach(function (n, c) { for (var k = 0; k < n; k++) { var q = d.pop(); q.up = k >= n - D.up; P[6 + c].push(q); } }); P[0] = d;
+      } while (!winnable(P) && ++tries < 300);
+      all = []; P.forEach(function (a) { a.forEach(function (c) { c.x = W / 2 - CW / 2; c.y = H + 40; c.f = 0; c.w = 0; all.push(c); }); });
+      all.forEach(function (c, i) { c.wait = i * .018; });
+      hist = []; drag = down = null; idle = 0; fall = null; oops = D.oops; clean = 0; busy = 0; wob = null; cur = 6; hover = null;
+    }
+    function say(s) { toast = s; toastT = 2.6; }
+    function hudP() { setHud(T.lvlS + ' <b>' + (lvl + 1) + '/3</b> · ' + moves + ' ' + T.moves, T.score + ' <b>' + pad(score, 4) + '</b>'); }
+    g.init = function () { lvl = 0; score = 0; moves = 0; toast = ''; toastT = 0; botT = 0; deal(); };
+    g.start = function () { hudP(); if (!A.demo) say(L.go[0]); };
+    function snap() { hist.push({ p: P.map(function (a) { return a.map(function (c) { return [c, c.up]; }); }), s: score }); if (hist.length > 80) hist.shift(); }
+    function undo() { var h = hist.pop(); if (!h) { sfx.blip(); return; } P = h.p.map(function (a) { return a.map(function (q) { q[0].up = q[1]; return q[0]; }); }); score = h.s; moves++; idle = 0; sfx.flip(); hudP(); }
+    function go(from, i, to) {
+      snap(); moveIn(P, from, i, to); moves++; idle = 0; wob = null;
+      if (to > 1 && to < 6 && from !== 0) { score += 10 * (lvl + 1); sfx.good(); clean++; if (P[to].length === N) say(L.live(L.suits[to - 2])); else if (oops && clean > 9 && P[to].length > 2 && !A.demo) { oops--; clean = 0; busy = .7; g.oops = to; } }
+      else sfx.flip();
+      hudP(); if (won(P)) { busy = .9; g.oops = 0; }
+    }
+    /* where every card wants to be */
+    function place() {
+      P.forEach(function (a, p) {
+        var gap = 25, dn = 11, hgt = 0;
+        if (p > 5) { a.forEach(function (c, i) { if (i < a.length - 1) hgt += c.up ? gap : dn; }); if (hgt > 150) { gap *= 150 / hgt; dn *= 150 / hgt; } }
+        var y = p < 6 ? TY : Y0;
+        a.forEach(function (c, i) {
+          c.p = p; c.i = i; if (drag && drag.c.indexOf(c) >= 0) return;
+          c.tx = p < 2 ? col(p) : col(p < 6 ? p : p - 6); c.ty = y; if (p < 2) c.ty -= Math.min(i, 3) * 1.5;
+          if (p > 5) y += c.up ? gap : dn;
         });
+      });
+    }
+    function find(x, y) {
+      for (var p = 11; p >= 0; p--) for (var i = P[p].length - 1; i >= 0; i--) { var c = P[p][i]; if (x > c.tx && x < c.tx + CW && y > c.ty && y < c.ty + CH) return c; if (p < 6) break; }
+      return null;
+    }
+    function btnAt(x, y) { return y > BY - 5 && y < BY + 28 ? (x > X0 && x < X0 + 112 ? 'undo' : x > X0 + 120 && x < X0 + 232 ? 'new' : null) : null; }
+    function auto(c) {   // a click sends the card to its best spot
+      var a = P[c.p], i = c.i, to; if (c.p > 1 && c.p < 6) return;
+      if (run(a, i)) {
+        if (i === a.length - 1) for (to = 2; to < 6; to++) if (fits(P, c, to)) { go(c.p, i, to); return; }
+        if (c.p === 1 || i > 0 || a.length > 1 || true) { for (to = 6; to < 12; to++) if (to !== c.p && P[to].length && fits(P, c, to)) { go(c.p, i, to); return; } if (i > 0 || c.p === 1) for (to = 6; to < 12; to++) if (!P[to].length) { go(c.p, i, to); return; } }
+      }
+      c.w = .4; sfx.blip();
+    }
+    g.point = function (k, x, y) {
+      hover = { x: x, y: y }; if (fall || busy > 0) { drag = down = null; return; }
+      place();
+      if (k === 'down') {
+        idle = 0; var b = btnAt(x, y); if (b) { if (b === 'undo') undo(); else { deal(); moves++; hudP(); sfx.boot(); } return; }
+        if (x > col(0) && x < col(0) + CW && y > TY - 6 && y < TY + CH) { if (P[0].length || P[1].length) go(0, 0, 1); return; }
+        var c = find(x, y); if (!c) return; down = { c: c, x: x, y: y };
+      } else if (k === 'move') {
+        if (down && !drag && Math.abs(x - down.x) + Math.abs(y - down.y) > 7) { var d = down.c, a = P[d.p]; if (d.p !== 0 && run(a, d.i)) { drag = { c: a.slice(d.i), dx: down.x - d.x, dy: down.y - d.y, p: d.p, i: d.i }; } else down = null; }
+        if (drag) drag.c.forEach(function (c, i) { c.x = c.tx = x - drag.dx; c.y = c.ty = y - drag.dy + i * 25; });
+      } else {
+        if (drag) {
+          var h = drag.c[0], best = -1, bd = 1e9, one = drag.c.length === 1, dr = drag; drag = null;
+          for (var to = 2; to < 12; to++) { if (to === dr.p || (to < 6 && !one) || !fits(P, h, to)) continue; var tx = col(to < 6 ? to : to - 6), t = top(P[to]), ty = to < 6 ? TY : t ? t.ty : Y0, dd = Math.abs(h.x - tx) + Math.abs(h.y - ty) * .6; if (dd < bd) { bd = dd; best = to; } }
+          if (best > 0 && bd < 120) go(dr.p, dr.i, best); else sfx.blip();
+        } else if (down) auto(down.c);
+        down = null;
+      }
+    };
+    g.input = function (k, on) {
+      if (!on || fall || busy > 0) return; idle = 0;
+      if (k === 'b') undo();
+      else if (k === 'left' || k === 'right') { cur = (cur + (k === 'left' ? 11 : 1)) % 12; if (cur > 1 && cur < 6) cur = k === 'left' ? 1 : 6; g.key = true; sfx.blip(); }
+      else if (k === 'up') { cur = cur > 8 ? 1 : 0; g.key = true; } else if (k === 'down') { if (cur < 6) cur += 6; g.key = true; }
+      else if (k === 'a') { if (cur === 0) { if (P[0].length || P[1].length) go(0, 0, 1); return; } var a = P[cur], i = 0; if (!a.length) return; place(); while (i < a.length - 1 && !run(a, i)) i++; var c = top(a), to; for (to = 2; to < 6; to++) if (fits(P, c, to)) { go(cur, a.length - 1, to); return; } auto(cur === 1 ? c : a[i]); }
+    };
+    g.bot = function () { if (fall || busy > 0) return; botT += .016; if (botT < .55) return; botT = 0; var m = think(P); if (m) go(m[0], m[1], m[2]); else deal(); };
+    function cascade() {   // the finished projects jump off the table
+      if (!trail) { trail = doc.createElement('canvas'); trail.width = W; trail.height = H; tctx = trail.getContext('2d'); }
+      tctx.clearRect(0, 0, W, H); fall = { q: [], t: 0, n: 0, live: [] }; for (var r = N; r > 0; r--) for (var s = 0; s < 4; s++) fall.q.push(P[2 + s][r - 1]);
+      score += 100 * (lvl + 1) + Math.max(0, 200 - moves); hudP(); if (!A.demo && lvl < 2) record('cards', score); sfx.power();
+    }
+    g.update = function (dt) {
+      if (busy > 0) { busy -= dt; if (busy <= 0) { if (won(P)) cascade(); else if (g.oops) { var c = P[g.oops].pop(); P[1].push(c); c.w = .5; hist = []; say(L.oops[irnd(L.oops.length)]); sfx.bad(); g.oops = 0; } } }
+      if (toastT > 0) toastT -= dt;
+      if (fall) {
+        fall.t += dt; fall.n -= dt;
+        if (fall.n <= 0 && fall.q.length) { fall.n = .1; var q = fall.q.shift(); q.x = q.tx; q.y = q.ty; q.vx = rnd(120, 330) * (Math.random() < .68 ? -1 : 1); q.vy = rnd(-160, 60); fall.live.push(q); P[q.p].pop(); }
+        for (var st = 0; st < 2; st++) fall.live.forEach(function (c) { c.vy += 1100 * dt / 2; c.x += c.vx * dt / 2; c.y += c.vy * dt / 2; if (c.y > H - CH) { c.y = H - CH; c.vy *= -.78; } if (Math.abs(c.x - (c.lx || 0)) + Math.abs(c.y - (c.ly || 0)) > 20) { c.lx = c.x; c.ly = c.y; card(tctx, c, c.x, c.y, 1, 0, true); } });
+        fall.live = fall.live.filter(function (c) { return c.x > -CW && c.x < W; });
+        if (!fall.q.length && !fall.live.length || fall.t > 7) {
+          if (lvl < 2) { lvl++; deal(); say(L.go[lvl]); hudP(); } else { fall = null; P.forEach(function (a) { a.length = 0; }); all = []; gameOver(score, L.win(moves), true); }
+        }
         return;
       }
-      petEl.hidden = false; paint(); say(T.pet.back(p.name));
+      idle += dt; if (idle > 9 && !A.demo) { idle = 3; var m = think(P); if (m) { var h = m[0] === 0 ? top(P[0]) || top(P[1]) : P[m[0]][m[1]]; if (h) h.w = .5; } }
     };
-    g.input = function (k, down) {
-      if (!down || !p) return;
-      if (k === 'left') { sel = (sel + 3) % 4; sfx.blip(); paint(); }
-      else if (k === 'right') { sel = (sel + 1) % 4; sfx.blip(); paint(); }
-      else if (k === 'a') act(sel);
-    };
-    g.update = function (dt) {
-      if (!p) return;
-      decay(p, dt);
-      saveT -= dt; if (saveT <= 0) { saveT = 5; save(); paint(); }
-      if (msgT > 0) { msgT -= dt; if (msgT <= 0) ui.msg.textContent = ''; }
-      if (anim) { anim.t -= dt; if (anim.t <= 0) { anim = null; paint(); } }
-      if (!p.sleep && !anim) {
-        idleT -= dt;
-        if (idleT <= 0) {
-          idleT = rnd(2.5, 5); tx = clamp(x + rnd(-150, 150), 150, W - 150);
-          if (!msgT) { if (p.h < 30) say(T.pet.hungry); else if (p.f < 30) say(T.pet.bored); else if (p.e < 20) say(T.pet.sleepy); }
-        }
-        var d = tx - x; if (Math.abs(d) > 2) { face = d > 0 ? 1 : -1; x += clamp(d, -60 * dt, 60 * dt); }
+    /* ---- drawing ---- */
+    function rr(x, c, y, w, h, r) { x.beginPath(); x.roundRect(c, y, w, h, r); }
+    function art(x, r) {   // one flat drawing per step, 44x44 around 0,0
+      x.lineWidth = 3; x.lineJoin = x.lineCap = 'round'; x.strokeStyle = C.ink; x.fillStyle = '#fff';
+      var box = function (a, b, w, h, q, f) { rr(x, a, b, w, h, q); x.fillStyle = f || '#fff'; x.fill(); x.stroke(); }, ln = function (p) { x.beginPath(); x.moveTo(p[0], p[1]); for (var i = 2; i < p.length; i += 2) x.lineTo(p[i], p[i + 1]); x.stroke(); };
+      if (r === 1) { x.beginPath(); x.moveTo(-21, -17); x.lineTo(21, -17); x.lineTo(21, 11); x.lineTo(-4, 11); x.lineTo(-13, 21); x.lineTo(-13, 11); x.lineTo(-21, 11); x.closePath(); x.fill(); x.stroke(); ln([-12, -8, 12, -8]); ln([-12, 1, 4, 1]); }
+      else if (r === 2) { x.beginPath(); x.arc(0, -5, 15, .75 * Math.PI, .25 * Math.PI); x.lineTo(7, 13); x.lineTo(-7, 13); x.closePath(); x.fill(); x.stroke(); ln([-6, 19, 6, 19]); ln([0, 12, 0, 1, -5, -5]); ln([0, 1, 5, -5]); }
+      else if (r === 3) { box(-21, -19, 42, 38, 4); box(-14, -12, 28, 11, 1, C.ink); ln([-14, 6, -3, 6]); ln([-14, 12, -3, 12]); box(3, 5, 11, 8, 1); }
+      else if (r === 4) { box(-19, -19, 32, 32, 3); ln([-11, -10, 5, -10]); ln([-11, -3, 0, -3]); x.beginPath(); x.moveTo(1, 0); x.lineTo(20, 8); x.lineTo(11, 11); x.lineTo(8, 20); x.closePath(); x.fillStyle = C.ink; x.fill(); }
+      else if (r === 5) { box(-16, -20, 32, 40, 4); x.lineWidth = 5; ln([-8, 1, -2, 8, 9, -7]); }
+      else if (r === 6) { box(-10, -21, 30, 36, 4); box(-20, -14, 30, 36, 4); x.fillStyle = C.ink; x.font = '800 17px Spartan, sans-serif'; x.textAlign = 'center'; x.fillText('v2', -5, 11); x.textAlign = 'left'; }
+      else { x.beginPath(); for (var i = 0; i < 20; i++) { var a = i * Math.PI / 10 - Math.PI / 2, q = i % 2 ? 16 : 24; x[i ? 'lineTo' : 'moveTo'](Math.cos(a) * q, Math.sin(a) * q); } x.closePath(); x.fill(); x.stroke(); x.beginPath(); x.moveTo(-5, -8); x.lineTo(9, 0); x.lineTo(-5, 8); x.closePath(); x.fillStyle = C.ink; x.fill(); }
+    }
+    function card(x, c, cx, cy, f, lift, thin) {
+      x.save(); x.translate(cx + CW / 2, cy + CH / 2); if (lift) x.rotate(-.035); x.scale(Math.max(.03, Math.abs(f * 2 - 1)), 1); x.translate(-CW / 2, -CH / 2);
+      if (!thin) { x.fillStyle = C.ink; rr(x, lift ? 7 : 2.5, lift ? 9 : 3, CW, CH, 11); x.fill(); }
+      rr(x, 0, 0, CW, CH, 11); x.fillStyle = f > .5 ? SUIT[c.s] : C.ink; x.fill(); x.lineWidth = thin ? 2 : 3; x.strokeStyle = C.ink; x.stroke();
+      if (f > .5) {
+        x.fillStyle = C.ink; x.font = '800 21px Spartan, Arial Black, sans-serif'; x.fillText(c.r, 8, 21); var w = x.measureText(c.r).width; x.font = '700 11.5px InterTight, Arial, sans-serif'; x.fillText(L.steps[c.r - 1], 12 + w, 18.5);
+        x.save(); x.translate(CW / 2, 61); art(x, c.r); x.restore();
+      } else { rr(x, 6, 6, CW - 12, CH - 12, 6); x.lineWidth = 1.5; x.strokeStyle = 'rgba(251,250,244,.55)'; x.stroke(); x.fillStyle = C.lime; x.textAlign = 'center'; x.font = 'italic 400 62px ' + SERIF; x.fillText('&', CW / 2, CH / 2 + 19); x.textAlign = 'left'; }
+      x.restore();
+    }
+    function pill(x, a, y, w, s, on, f) { var h = hover && !coarse && hover.x > a && hover.x < a + w && hover.y > y - 5 && hover.y < y + 28; x.globalAlpha = on ? 1 : .4; x.fillStyle = C.ink; rr(x, a + 2, y + 2.5, w, 24, 12); x.fill(); rr(x, a, y, w, 24, 12); x.fillStyle = h ? C.lime : f || '#fff'; x.fill(); x.lineWidth = 2; x.strokeStyle = C.ink; x.stroke(); x.fillStyle = C.ink; x.font = '700 12.5px InterTight, Arial, sans-serif'; x.textAlign = 'center'; x.fillText(s, a + w / 2, y + 16.5); x.textAlign = 'left'; x.globalAlpha = 1; }
+    g.draw = function (x, dt) {
+      if (!all) return; dt = dt || .016; if (!fall) place(); x.imageSmoothingEnabled = true;
+      x.fillStyle = BG[lvl]; x.fillRect(0, 0, W, H); x.fillStyle = 'rgba(17,17,17,.13)'; for (var a = 16; a < W; a += 24) for (var b = 12; b < H; b += 24) x.fillRect(a, b, 2, 2);
+      for (var i = 0; i < 12; i++) {   // empty slots
+        if (i === 1 && P[1].length || i > 5 && P[i].length) continue; var sx = col(i < 6 ? i : i - 6), sy = i < 6 ? TY : Y0, s = i - 2, pr = i > 1 && i < 6;
+        rr(x, sx, sy, CW, CH, 11); if (pr) { x.fillStyle = SUIT[s]; x.globalAlpha = .35; x.fill(); x.globalAlpha = 1; } x.setLineDash([6, 5]); x.lineWidth = 2; x.strokeStyle = 'rgba(17,17,17,.5)'; x.stroke(); x.setLineDash([]);
+        x.fillStyle = C.ink; x.textAlign = 'center';
+        if (pr) { x.font = '800 16px Spartan, Arial Black, sans-serif'; x.fillText(L.suits[s], sx + CW / 2, sy + 52); x.font = '700 11px InterTight, Arial, sans-serif'; x.fillText(PT ? 'do 1 ao 7' : '1 to 7', sx + CW / 2, sy + 70); }
+        else if (i === 0 && P[1].length) { x.font = '800 34px Spartan, sans-serif'; x.fillText('↻', sx + CW / 2, sy + 66); }
+        x.textAlign = 'left';
       }
-      fx.forEach(function (f) { f.y -= f.v * dt; f.t -= dt; }); fx = fx.filter(function (f) { return f.t > 0; });
-    };
-    g.draw = function (ctx) {
-      var t = A.t, sleep = p && p.sleep;
-      var wall = ctx.createLinearGradient(0, 0, 0, 380); wall.addColorStop(0, '#ffe3f3'); wall.addColorStop(1, '#ffd0ea');
-      ctx.fillStyle = wall; ctx.fillRect(0, 0, W, 380);
-      ctx.fillStyle = 'rgba(255,255,255,.5)'; for (var i = 0; i < W; i += 40) ctx.fillRect(i, 0, 18, 380);
-      ctx.fillStyle = '#ffa76f'; ctx.fillRect(0, 380, W, H - 380); ctx.fillStyle = 'rgba(17,17,17,.12)'; for (i = 0; i < W; i += 64) ctx.fillRect(i, 380, 2, H - 380);
-      ctx.fillStyle = C.ink; ctx.fillRect(0, 378, W, 4);
-      // window with sky and a tiny globe
-      ctx.fillStyle = C.ink; ctx.fillRect(452, 108, 132, 112); ctx.fillStyle = sleep ? '#1b2a6b' : '#8fd0ff'; ctx.fillRect(458, 114, 120, 100);
-      if (sleep) { ctx.fillStyle = '#fff'; [[480, 130], [540, 150], [510, 190], [560, 128]].forEach(function (s) { ctx.fillRect(s[0], s[1], 3, 3); }); ctx.fillStyle = C.lime; ctx.beginPath(); ctx.arc(552, 170, 14, 0, Math.PI * 2); ctx.fill(); }
-      else { ctx.fillStyle = '#fff'; ctx.fillRect(470, 150, 46, 14); ctx.fillRect(480, 140, 26, 12); ctx.fillRect(530, 176, 40, 12); }
-      ctx.fillStyle = C.ink; ctx.fillRect(516, 108, 6, 112); ctx.fillRect(452, 160, 132, 6);
-      // rug
-      ctx.fillStyle = 'rgba(20,121,255,.35)'; ctx.beginPath(); ctx.ellipse(W / 2, 418, 210, 30, 0, 0, Math.PI * 2); ctx.fill();
-      if (!p) return;
-      var hop = anim && anim.k === 'play' ? Math.abs(Math.sin(t * 9)) * 50 : anim && anim.k === 'love' ? Math.abs(Math.sin(t * 14)) * 8 : sleep ? 0 : Math.abs(Math.sin(t * 3)) * 5;
-      var s = 9, w = 16 * s, h = 14 * s, px0 = x - w / 2, py0 = 380 - h - hop;
-      ctx.fillStyle = 'rgba(17,17,17,.18)'; ctx.beginPath(); ctx.ellipse(x, 384, 60 - hop * 0.4, 10, 0, 0, Math.PI * 2); ctx.fill();
-      px(ctx, PIXO, PIXO_PAL, px0, py0, s);
-      // face (drawn on the 16-px grid)
-      var mood = sleep ? 'sleep' : Math.min(p.h, p.f, p.e) < 25 ? 'sad' : (p.h > 60 && p.f > 60 && p.e > 40) ? 'happy' : 'ok';
-      var blink = !sleep && (t % 4) < 0.12, look = face > 0 ? 1 : 0;
-      function cell(cx, cy, col) { ctx.fillStyle = col; ctx.fillRect(px0 + cx * s, py0 + cy * s, s, s); }
-      [4, 9].forEach(function (ex) {
-        if (sleep || blink) { cell(ex, 7, C.ink); cell(ex + 1, 7, C.ink); }
-        else { cell(ex, 6, '#fff'); cell(ex + 1, 6, '#fff'); cell(ex, 7, '#fff'); cell(ex + 1, 7, '#fff'); cell(ex + look, 7, C.ink); cell(ex + look, 6, C.ink); }
+      var hc = !drag && hover && !coarse && !fall && busy <= 0 && A.st === 'play' && !A.demo ? find(hover.x, hover.y) : null, mv = [];
+      P.forEach(function (p) { p.forEach(function (c) { mv.push(c); }); });
+      mv.forEach(function (c) {
+        if (c.wait > 0) { c.wait -= dt; return; } var k = 1 - Math.exp(-dt * 16); c.x += (c.tx - c.x) * k; c.y += (c.ty - c.y) * k; c.f = clamp(c.f + (c.up ? dt : -dt) * 6, 0, 1); if (c.w > 0) c.w -= dt;
       });
-      cell(3, 9, C.pink); cell(11, 9, C.pink);
-      var eating = anim && anim.k === 'eat';
-      if (eating && Math.floor(t * 7) % 2) { cell(6, 9, C.ink); cell(7, 9, C.ink); cell(8, 9, C.ink); cell(6, 10, C.ink); cell(7, 10, C.pink); cell(8, 10, C.ink); }
-      else if (mood === 'happy' || (anim && anim.k !== 'eat')) { cell(6, 9, C.ink); cell(8, 9, C.ink); cell(7, 10, C.ink); }
-      else if (mood === 'sad') { cell(7, 9, C.ink); cell(6, 10, C.ink); cell(8, 10, C.ink); if ((t % 3) < 1.5) cell(10, 8 + Math.floor((t % 1.5) * 2), C.sky); }
-      else if (mood === 'sleep') { cell(7, 10, C.ink); }
-      else { cell(6, 10, C.ink); cell(7, 10, C.ink); cell(8, 10, C.ink); }
-      // props
-      if (eating) { var fy = Math.min(py0 + 90, 120 + (1.4 - anim.t) * 400); ctx.fillStyle = '#f2c879'; ctx.beginPath(); ctx.arc(x + 4, fy, 14, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = 3; ctx.stroke(); ctx.fillStyle = '#c98a2e'; ctx.fillRect(x - 2, fy - 4, 4, 4); ctx.fillRect(x + 8, fy + 2, 4, 4); }
-      if (anim && anim.k === 'play') { var bx = x + Math.sin(t * 4.5) * 120, by = 330 - Math.abs(Math.sin(t * 9 + 1)) * 150; ctx.fillStyle = C.lime; ctx.beginPath(); ctx.arc(bx, by, 16, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = 3; ctx.stroke(); ctx.beginPath(); ctx.arc(bx, by, 16, -0.6, 0.9); ctx.strokeStyle = C.blue; ctx.stroke(); }
-      fx.forEach(function (f) { ctx.globalAlpha = clamp(f.t, 0, 1); px(ctx, HEART, { K: C.ink, P: C.pink }, f.x, f.y, 5); }); ctx.globalAlpha = 1;
-      if (!sleep && !anim && p.h < 30) { ctx.fillStyle = '#fff'; ctx.strokeStyle = C.ink; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(x + 100, py0 - 10, 34, 26, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.beginPath(); ctx.arc(x + 66, py0 + 22, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#f2c879'; ctx.beginPath(); ctx.arc(x + 100, py0 - 10, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
-      if (sleep) {
-        ctx.fillStyle = 'rgba(10,16,60,.45)'; ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = '#fff'; ctx.font = '800 28px Spartan, Arial Black, sans-serif';
-        for (var z = 0; z < 3; z++) { var zt = (t * 0.6 + z / 3) % 1; ctx.globalAlpha = 1 - zt; ctx.fillText('z', x + 50 + zt * 50, py0 - zt * 90); }
-        ctx.globalAlpha = 1;
+      var far = function (c) { return Math.abs(c.x - c.tx) + Math.abs(c.y - c.ty) > 14; };
+      var dr = function (c) { if (c.wait > 0 || drag && drag.c.indexOf(c) >= 0) return; var w = c.w > 0 ? Math.sin(c.w * 42) * 5 : 0, up = hc && c.p === hc.p && c.i >= hc.i && c.up && (c.p < 2 || c.p > 5) && run(P[c.p], hc.i) ? -4 : 0; card(x, c, c.x + w, c.y + up, c.f); };
+      mv.forEach(function (c) { if (!far(c) && !(c.p < 6 && c.i < P[c.p].length - 3)) dr(c); }); mv.forEach(function (c) { if (far(c)) dr(c); });
+      if (!fall) for (i = 2; i < 6; i++) if (P[i].length === N) { x.save(); x.translate(col(i) + CW / 2, TY + CH - 4); x.rotate(-.08); x.fillStyle = C.ink; rr(x, -35, -11, 74, 25, 12); x.fill(); rr(x, -37, -13, 74, 25, 12); x.fillStyle = '#fff'; x.fill(); x.lineWidth = 2; x.strokeStyle = C.ink; x.stroke(); x.fillStyle = C.ink; x.font = '800 13px Spartan, sans-serif'; x.textAlign = 'center'; x.fillText(L.liveS, 0, 5); x.restore(); }
+      if (drag) drag.c.forEach(function (c) { card(x, c, c.x, c.y, 1, true); });
+      if (g.key && A.st === 'play' && !fall) { var q = top(P[cur]), kx = col(cur < 6 ? cur : cur - 6), ky = q ? q.y : cur < 6 ? TY : Y0; rr(x, kx - 5, ky - 5, CW + 10, CH + 10, 15); x.lineWidth = 4; x.strokeStyle = C.blue; x.stroke(); }
+      if (fall) { x.drawImage(trail, 0, 0); fall.live.forEach(function (c) { card(x, c, c.x, c.y, 1); }); }
+      else {
+        pill(x, X0, BY, 110, '↶ ' + L.undo, hist.length); pill(x, X0 + 120, BY, 110, L.deal, true);
+        x.fillStyle = C.ink; x.font = '600 12.5px InterTight, Arial, sans-serif'; x.textAlign = 'right'; x.fillText(L.rule, W - 28, BY + 16.5); x.textAlign = 'left';
       }
+      if (toastT > 0 && !A.demo) {
+        var e = clamp(Math.min((2.6 - toastT) * 6, toastT * 5), 0, 1); x.save(); x.font = '800 27px Spartan, Arial Black, sans-serif'; var tw = x.measureText(toast).width + 48; x.translate(W / 2, 318 + (1 - e) * 26); x.globalAlpha = e; x.rotate(-.025); x.fillStyle = C.ink; rr(x, -tw / 2 + 5, -25, tw, 60, 30); x.fill(); rr(x, -tw / 2, -31, tw, 60, 30); x.fillStyle = C.lime; x.fill(); x.lineWidth = 3; x.strokeStyle = C.ink; x.stroke(); x.fillStyle = C.ink; x.textAlign = 'center'; x.fillText(toast, 0, 9); x.restore();
+      }
+      x.imageSmoothingEnabled = false;
+      scr.style.cursor = A.g === g && A.st === 'play' ? (drag ? 'grabbing' : hc && hc.up || hover && (btnAt(hover.x, hover.y) || hover.y < TY + CH && hover.x < col(0) + CW && hover.y > TY) ? 'pointer' : 'default') : '';
     };
-    g.destroy = function () { save(); petEl.hidden = true; petEl.innerHTML = ''; };
+    g.destroy = function () { scr.style.cursor = ''; drag = down = null; };
+    g._t = function () { return { P: P, winnable: winnable, deal: function (l) { lvl = l; deal(); return winnable(P); }, go: go, think: think, lvl: lvl, fall: fall, col: col, place: place }; };
     return g;
   })();
 
@@ -855,7 +886,9 @@
      GAME: PORTFOLIO MEMORY (real projects from the archive)
      ============================================================ */
   GAMES.mem = (function () {
-    var g = { id: 'mem' }, cards = [], open = [], lock = false, moves = 0, found = 0, t = 0, cur = 0, picked = [];
+    var LV = [{ n: 6, c: 4 }, { n: 8, c: 4 }, { n: 10, c: 5, swap: 2 }, { n: 12, c: 6, peek: 2.4, time: 90 }];
+    var g = { id: 'mem' }, cards = [], open = [], lock = false, moves = 0, found = 0, t = 0, cur = 0, lv = 0, score = 0, miss = 0, tm = [], done = false;
+    function later(f, ms) { tm.push(setTimeout(f, ms)); }
     function pool() {
       var seen = {}, out = [];
       doc.querySelectorAll('.grid .card a[data-slug]').forEach(function (a) {
@@ -864,44 +897,67 @@
       });
       return out;
     }
-    function hudP() { setHud(T.moves + ' <b>' + moves + '</b>', found + '/6 · ' + Math.floor(t) + 's'); }
-    g.init = function () { memEl.hidden = true; memEl.innerHTML = ''; moves = 0; found = 0; t = 0; cur = 0; open = []; lock = false; };
-    g.start = function () {
-      var p = shuffle(pool()).slice(0, 6); picked = p;
-      if (p.length < 6) { gameOver(0); return; }
+    function hudP() { var L = LV[lv]; setHud(T.lvlS + ' <b>' + (lv + 1) + '/4</b> · ' + found + '/' + L.n, (L.time ? '<b>' + Math.max(0, Math.ceil(L.time - t)) + 's</b> · ' : '') + T.score + ' <b>' + pad(score, 4) + '</b>'); }
+    g.init = function () { tm.forEach(clearTimeout); tm = []; memEl.hidden = true; memEl.innerHTML = ''; memEl.classList.remove('lv'); moves = score = lv = 0; done = false; found = 0; t = 0; open = []; lock = false; };
+    g.start = function () { if (A.demo) deal(); else intro(); };
+    function intro() {
+      lock = true; found = 0; t = 0; hudP(); memEl.hidden = false; memEl.classList.add('lv');
+      memEl.innerHTML = '<p class="mc-lv">' + esc(T.memLv[lv][0]) + '<em>' + esc(T.memLv[lv][1]) + '</em></p>'; later(deal, reduce ? 900 : 1500);
+    }
+    function deal() {
+      var L = LV[lv], p = shuffle(pool()).slice(0, L.n); found = 0; t = 0; cur = 0; open = []; lock = false; miss = 0; memEl.classList.remove('lv');
+      if (p.length < L.n) { gameOver(score, null, true); return; }
       cards = shuffle(p.concat(p).map(function (c) { return { slug: c.slug, title: c.title, src: c.src }; }));
+      memEl.style.gridTemplateColumns = 'repeat(' + L.c + ',1fr)'; memEl.style.gridTemplateRows = 'repeat(' + L.n * 2 / L.c + ',1fr)';
       memEl.innerHTML = cards.map(function (c, i) { return '<button type="button" class="mc" data-i="' + i + '" aria-label="' + (i + 1) + '"><i class="bk">A©</i><i class="fr"><img src="' + esc(c.src) + '" alt="" draggable="false"></i></button>'; }).join('');
       memEl.hidden = false;
       memEl.querySelectorAll('.mc').forEach(function (b) { b.addEventListener('click', function () { cur = +b.getAttribute('data-i'); flip(cur); mark(); }); b.addEventListener('focus', function () { cur = +b.getAttribute('data-i'); mark(); }); });
       mark(); hudP();
-    };
+      if (L.peek && !A.demo) { lock = 'peek'; later(function () { memEl.querySelectorAll('.mc').forEach(function (b) { b.classList.add('up'); }); }, 150); later(function () { memEl.querySelectorAll('.mc').forEach(function (b) { b.classList.remove('up'); }); lock = false; sfx.flip(); }, L.peek * 1000); }
+    }
     function el(i) { return memEl.querySelector('[data-i="' + i + '"]'); }
-    function mark() { memEl.querySelectorAll('.mc').forEach(function (b, i) { b.classList.toggle('cur', i === cur); }); }
+    function mark() { memEl.querySelectorAll('.mc').forEach(function (b) { b.classList.toggle('cur', +b.getAttribute('data-i') === cur); }); }
     function flip(i) {
       if (lock || A.st !== 'play') return;
       var c = cards[i], b = el(i); if (!c || c.ok || c.up) return;
       c.up = true; b.classList.add('up'); b.setAttribute('aria-label', c.title); sfx.flip(); open.push(i);
       if (open.length < 2) return;
-      moves++; lock = true; var a = cards[open[0]], bb = cards[open[1]], ia = open[0], ib = open[1]; open = []; hudP();
+      moves++; lock = true; var a = cards[open[0]], bb = cards[open[1]], ia = open[0], ib = open[1]; open = [];
       if (a.slug === bb.slug) {
-        setTimeout(function () {
-          a.ok = bb.ok = true; el(ia).classList.add('ok'); el(ib).classList.add('ok'); found++; lock = false; sfx.good();
-          setHud(T.moves + ' <b>' + moves + '</b>', '✦ ' + esc(a.title));
-          if (found === 6) setTimeout(win, 700);
+        later(function () {
+          a.ok = bb.ok = true; el(ia).classList.add('ok'); el(ib).classList.add('ok'); found++; lock = false; score += 50 * (lv + 1); sfx.good(); hudP();
+          if (found === LV[lv].n) { lock = true; later(next, 800); }
         }, 300);
       } else {
-        el(ia).classList.add('no'); el(ib).classList.add('no');
-        setTimeout(function () { [ia, ib].forEach(function (k) { cards[k].up = false; var e = el(k); if (e) { e.classList.remove('up', 'no'); e.setAttribute('aria-label', String(k + 1)); } }); lock = false; }, 900);
+        score = Math.max(0, score - 5); miss++; hudP(); el(ia).classList.add('no'); el(ib).classList.add('no');
+        later(function () { [ia, ib].forEach(function (k) { cards[k].up = false; var e = el(k); if (e) { e.classList.remove('up', 'no'); e.setAttribute('aria-label', String(k + 1)); } }); lock = false; if (LV[lv].swap && miss % LV[lv].swap === 0) later(swap, 420); }, 900);
       }
     }
-    function win() { gameOver(moves, T.memWin(moves, Math.floor(t)), true); }
-    g.extra = function () { return found === 6 ? '<a class="lnk" href="#more">' + T.memSee + '</a>' : ''; };
+    function swap() {   // two closed cards trade places, in plain sight
+      if (open.length || lock) { miss--; return; }
+      var o = []; cards.forEach(function (c, i) { if (!c.ok && !c.up) o.push(i); }); if (o.length < 4) return; shuffle(o);
+      var a = el(o[0]), b = el(o[1]), ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(), k = a.offsetWidth / (ra.width || 1); lock = true;
+      setHud('<b>' + esc(T.memSwap) + '</b>', T.score + ' <b>' + pad(score, 4) + '</b>'); sfx.jump(); a.classList.add('sw'); b.classList.add('sw');
+      var dx = (rb.left - ra.left) * k, dy = (rb.top - ra.top) * k; a.style.zIndex = b.style.zIndex = 3; a.style.translate = dx + 'px ' + dy + 'px'; b.style.translate = -dx + 'px ' + -dy + 'px';
+      later(function () {
+        var m = doc.createElement('i'); [a, b].forEach(function (e) { e.style.transition = 'none'; e.style.translate = ''; e.style.zIndex = ''; });
+        a.replaceWith(m); b.replaceWith(a); m.replaceWith(b); void a.offsetWidth; [a, b].forEach(function (e) { e.style.transition = ''; e.classList.remove('sw'); }); lock = false; later(hudP, 500);
+      }, 620);
+    }
+    function next() {
+      score += 100 * (lv + 1) + (LV[lv].time ? Math.max(0, Math.floor(LV[lv].time - t)) * 5 : 0); if (lv < LV.length - 1) record('mem', score);
+      if (lv < LV.length - 1) { lv++; sfx.power(); intro(); } else { done = true; gameOver(score, T.score + ' ' + score + '<br><small>' + T.memWin(moves) + '</small>', true); }
+    }
+    g.extra = function () { return '<a class="lnk" href="#more">' + T.memSee + '</a>'; };
     g.input = function (k, down) {
-      if (!down) return;
-      if (DV[k]) { var c = cur % 4, r = Math.floor(cur / 4); c = (c + DV[k][0] + 4) % 4; r = (r + DV[k][1] + 3) % 3; cur = r * 4 + c; mark(); var b = el(cur); if (b) try { b.focus({ preventScroll: true }); } catch (e) {} }
+      if (!down || memEl.classList.contains('lv')) return;
+      if (DV[k]) { var bs = Array.prototype.slice.call(memEl.children), C2 = LV[lv].c, R2 = bs.length / C2, at0 = Math.max(0, bs.indexOf(el(cur))), c = (at0 % C2 + DV[k][0] + C2) % C2, r = (Math.floor(at0 / C2) + DV[k][1] + R2) % R2, b = bs[r * C2 + c]; if (b) { cur = +b.getAttribute('data-i'); mark(); try { b.focus({ preventScroll: true }); } catch (e) {} } }
       else if (k === 'a') flip(cur);
     };
-    g.update = function (dt) { if (found < 6) { var before = Math.floor(t); t += dt; if (Math.floor(t) !== before && !lock && open.length === 0) hudP(); } };
+    g.update = function (dt) {
+      if (done || lock === 'peek' || memEl.classList.contains('lv') || found >= LV[lv].n) return;
+      var before = Math.floor(t); t += dt; if (LV[lv].time && Math.floor(t) !== before) { hudP(); if (t >= LV[lv].time) { done = true; lock = true; sfx.bad(); gameOver(score); } }
+    };
     g.draw = function (ctx) {
       bgBlue(ctx);
       ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.lineWidth = 1;
@@ -909,7 +965,7 @@
       for (var y = 0; y < H; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
       if (A.st !== 'play') wireGlobe(ctx, W / 2, H / 2, 120, A.t, 'rgba(255,255,255,.18)');
     };
-    g.destroy = function () { memEl.hidden = true; memEl.innerHTML = ''; };
+    g.destroy = function () { tm.forEach(clearTimeout); tm = []; memEl.hidden = true; memEl.innerHTML = ''; memEl.classList.remove('lv'); };
     return g;
   })();
 
@@ -1213,7 +1269,7 @@
     while (tmp.firstChild) inn.insertBefore(tmp.firstChild, inn.querySelector('.arc-stage'));
     var fail = function () { X3 = null; noSurf(); sec.classList.remove('x3', 'fx-on', 'fx-ui', 'fx-play', 'fx-live'); sec.insertBefore(inn, tr); tr.remove(); inn.appendChild(end); inn.querySelectorAll('[class^=fx-]').forEach(function (e) { e.remove(); }); inn.querySelectorAll('.disc,.arc-screen,[data-k]').forEach(function (e) { e.removeAttribute('style'); }); sec.querySelectorAll('.disc').forEach(function (d) { d.style.setProperty('--cc', DISC_C[d.getAttribute('data-g')]); }); toAttract(); };
     var load = function () {
-      var s = doc.createElement('script'); s.src = (window.ASSETS || 'assets/') + 'js/future.js?v=a21b1cb9'; s.onerror = fail;
+      var s = doc.createElement('script'); s.src = (window.ASSETS || 'assets/') + 'js/future.js?v=763b69d0'; s.onerror = fail;
       s.onload = function () {
         try {
           A.vis = true; demoStop();
