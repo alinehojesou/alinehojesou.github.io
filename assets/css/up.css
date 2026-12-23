@@ -1,0 +1,164 @@
+/* ===== Dec 2026 upgrade: motion, micro-interactions and layout polish ===== */
+:root{--spring:cubic-bezier(.3,1.5,.5,1);--out:cubic-bezier(.2,.8,.2,1);--muted:#625f56}
+
+/* page to page: the case card grows into the case page */
+@view-transition{navigation:auto}
+.case-page .wk-big{view-transition-name:case-card}
+.top{view-transition-name:top}.dock{view-transition-name:dock}
+::view-transition-group(case-card),::view-transition-group(lb){animation-duration:.55s;animation-timing-function:cubic-bezier(.3,1.15,.4,1)}
+::view-transition-old(case-card),::view-transition-new(case-card),::view-transition-old(lb),::view-transition-new(lb){height:100%;width:100%;object-fit:cover;object-position:top;overflow:clip}
+::view-transition-group(top),::view-transition-group(dock){z-index:9}
+
+/* header steps aside while reading down, returns on the way up */
+.top{transition:translate .45s var(--out)}
+.hd .top{translate:0 -130%}
+#navlist a{gap:0;transition:background .15s,color .15s,padding .3s var(--spring)}
+#navlist a:hover{padding-left:.7em}
+#navlist.open li{animation:navin .45s var(--spring) backwards;animation-delay:calc(var(--i,0)*35ms)}
+@keyframes navin{from{opacity:0;transform:translateY(14px) rotate(2deg)}}
+
+/* buttons: press, and arrows that leave and come back */
+.pill:active{transform:scale(.95)}
+.pill span[aria-hidden],.pill:hover span[aria-hidden]{translate:none}
+.pill:hover span[aria-hidden],.wk:hover .wk-go .pill span[aria-hidden]{animation:swap .42s var(--out)}
+@keyframes swap{0%{transform:none;opacity:1}45%{transform:translate(var(--ax,110%),var(--ay,0));opacity:0}46%{transform:translate(calc(var(--ax,110%)*-1),calc(var(--ay,0%)*-1));opacity:0}100%{transform:none;opacity:1}}
+
+/* hero */
+.lt{display:inline-block;will-change:translate,rotate}
+.hero h1 em{cursor:pointer;position:relative;background:none;isolation:isolate}
+.hero h1 em::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--lime);border-radius:.18em;transform-origin:0 60%}
+.js .hero h1.split em::before{transform:scaleX(0)}
+.js .hero h1.split.in em::before{transform:none;transition:transform .75s cubic-bezier(.6,0,.1,1) .35s}
+.hero h1 em.ship{animation:ship 1.5s cubic-bezier(.6,-.25,.3,1)}
+@keyframes ship{0%{translate:0;rotate:0deg}12%{translate:-3% 0;rotate:-3deg}48%{translate:115vw -14vh;rotate:9deg}49%{translate:-125vw 10vh;rotate:-7deg;}86%{translate:2% 0;rotate:1deg}100%{translate:0;rotate:0deg}}
+.stk .thumb-in,.thumb img{transition:box-shadow .25s var(--spring),transform .25s var(--spring)}
+.thumb:hover img{box-shadow:9px 10px 0 var(--ink)}
+.thumb.drag img{box-shadow:18px 22px 0 rgba(17,17,17,.28);transform:scale(1.03)}
+.tag.drag{box-shadow:12px 14px 0 rgba(17,17,17,.28)}
+.stk{rotate:calc(var(--rot,0deg) + var(--spin,0deg))}
+.stk.bump{animation:none;transition:none}
+@media(min-width:901px){.hero h1{font-size:clamp(54px,min(10.4vw,13.4svh + 1vw),200px)}.s6{left:17%}.s5{right:19.4%;top:6.5%;width:clamp(96px,8.8vw,146px)}.s5 b{font-size:clamp(12px,1.12vw,18px)}[lang^=pt] .hero h1{max-width:7.6em}.s2,.s4{top:67%}.s2{left:5%}.s4{right:4%}.hero{padding-bottom:104px}.hint{margin-top:18px}}
+
+/* coloured walls overlap like stacked sheets */
+#work,#more,#about,.wall-paper{position:relative;border-radius:clamp(28px,4vw,64px) clamp(28px,4vw,64px) 0 0}
+#more,#about,.wall-paper{margin-top:calc(clamp(28px,4vw,64px)*-1)}
+#work,#more,#about{padding-bottom:calc(clamp(72px,8vw,132px) + clamp(28px,4vw,64px))}
+.wrap{padding-top:clamp(72px,8.4vw,140px)}
+.wall-sky .logos{padding-bottom:clamp(36px,4vw,64px)}
+.sec-head h2{margin-top:0}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
+ #work,#more,#about{animation:sheet linear both;animation-timeline:view();animation-range:entry 0% entry 70vh}
+ @keyframes sheet{from{border-radius:clamp(60px,12vw,190px) clamp(60px,12vw,190px) 0 0}}
+}}
+
+/* case cards: stacked windows with the real work moving inside */
+.wk-bar .mono{font-size:13px}
+.wk-bar .dots i{transition:background .2s,scale .3s var(--spring)}
+.wk:hover .dots i{scale:1.15;background:#ff5f57}.wk:hover .dots i:nth-child(2){background:#febc2e;transition-delay:.05s}.wk:hover .dots i:nth-child(3){background:#28c840;transition-delay:.1s}
+#work .wk-shot,.nx-card .wk-shot{aspect-ratio:16/9;position:relative;transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s var(--out)}
+.wk-shot video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .4s}
+.wk-shot video.on{opacity:1}
+.wk-p{font-size:clamp(16px,1.18vw,19px)}
+@media(min-width:901px){.wk-in{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}}
+.wk-stat .mono{font-size:12px}
+@media(min-width:901px) and (min-height:740px){
+ .wks{gap:clamp(56px,9vh,110px)}
+ #work .wk{position:sticky;top:calc(18px + var(--n)*43px)}
+ #work .wk:hover{translate:0 -4px;box-shadow:12px 14px 0 var(--gink)}
+}
+
+/* archive */
+#more .filters{position:relative;gap:6px}
+#more .filter{position:relative;z-index:1;transition:color .2s,transform .2s var(--spring)}
+#more .filter.on,#more .filter:hover{background:transparent;color:#fbfaf4}
+#more .filter:hover{transform:translateY(-2px)}
+#more .filter.on{color:var(--ink)}
+.filter sup{font:600 10px/1 var(--mono);opacity:.7;margin-left:-.1em;align-self:flex-start}
+.f-ink{position:absolute;left:0;top:0;z-index:0;background:#fbfaf4;border-radius:99px;transition:transform .5s cubic-bezier(.3,1.35,.45,1),width .4s var(--out),height .3s;pointer-events:none}
+.grid{grid-auto-flow:dense}
+.card,.card.out{opacity:1;scale:1;transition:none}
+.card a{height:100%}
+.card a img{transition:rotate .35s var(--spring),translate .35s var(--spring),box-shadow .35s var(--spring)}
+#more .card a:hover img{box-shadow:8px 8px 0 var(--acc,var(--gpink))}
+#more .card:nth-child(4n+2){--acc:var(--butter)}#more .card:nth-child(4n+3){--acc:var(--gblue)}#more .card:nth-child(4n){--acc:var(--orange)}
+.card-t{transition:translate .3s var(--spring)}.card a:hover .card-t{translate:6px 0}
+.card.big{order:-1;grid-column:span 2;grid-row:span 2}
+.card.big a{display:flex;flex-direction:column}
+.card.big img{flex:1 1 0;min-height:0;aspect-ratio:auto}
+#more .card.big a:hover img{rotate:-1deg}
+.card.big .card-t{font-size:clamp(24px,2.3vw,38px)}
+.more-btn{display:none;margin:36px auto 0;border-color:#fbfaf4!important;background:#fbfaf4}
+@media(max-width:600px){
+ .grid{grid-template-columns:1fr 1fr;gap:26px 14px}
+ .card.big{grid-row:auto}.card.big img{flex:none;aspect-ratio:8/5}
+ .card-t{font-size:16px;margin-top:11px;line-height:1.05}.card-m{font-size:12px}.card:not(.big) .yr{display:none}
+ .grid.short .card.x{display:none}.grid.short+.more-btn{display:flex}
+}
+
+/* lightbox: previous / next */
+.lb-nav{display:flex;gap:8px;flex:none}
+.lb-nav .pill{background:transparent}.lb-nav .pill:hover{background:var(--ink)}
+.lb-bar h2{flex:1;min-width:0;padding-top:.15em}
+.lb-body.go>*{animation:lbin .45s var(--out)}
+@keyframes lbin{from{opacity:0;transform:translateX(var(--dir,60px))}}
+@media(max-width:600px){.lb-bar{gap:8px;padding:10px 12px}.lb-bar h2{font-size:17px}}
+
+/* about, rows */
+.portrait img{transition:rotate .5s var(--spring),box-shadow .5s var(--spring)}
+.portrait:hover img{box-shadow:16px 14px 0 var(--lime),16px 14px 0 2px var(--ink)}
+.portrait .burst{transition:scale .35s var(--spring)}.portrait:hover .burst{scale:1.18}
+.facts div,.pills li{transition:translate .3s var(--spring),background .2s,rotate .3s var(--spring)}
+.facts div:hover{translate:0 -5px;rotate:-1.5deg}
+.rows .pills li:hover{translate:0 -3px;background:var(--ink);color:var(--bg)}
+.rows>li{position:relative;border-bottom-color:transparent}
+.rows>li::after{content:"";position:absolute;inset:auto 0 -2px;height:2px;background:var(--ink);transform-origin:0 50%}
+.js .rows>li::after{transform:scaleX(0);transition:transform 1s cubic-bezier(.6,0,.1,1) .15s}
+.js .rows>li.in::after{transform:none}
+.rows h3{transition:translate .35s var(--spring)}.rows>li:hover h3{translate:8px 0}
+.rows.skills>li{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.role .mono{color:var(--muted)}
+@media(max-width:900px){.rows.skills>li{grid-template-columns:1fr}}
+.awards li{transition:padding .3s var(--spring)}.awards li:hover{padding-left:12px}
+
+.xp+.mono{margin-top:20px}
+
+/* contact */
+.mail-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin-bottom:22px}
+.mail-row .big-mail{margin:0}
+.copy{font-size:13px!important;padding:.6em 1em}
+.copy.ok{background:var(--lime)!important;border-color:var(--lime)!important;color:var(--ink)!important;animation:okp .4s var(--spring)}
+@keyframes okp{50%{scale:1.12;rotate:-3deg}}
+form label{position:relative}
+form label span{transition:color .2s,translate .3s var(--spring)}
+form label:focus-within span{color:var(--lime);translate:6px 0}
+form input,form textarea{transition:border-color .2s,background .2s}
+form input:focus,form textarea:focus{background:#262623}
+form label::after{content:"✓";position:absolute;right:14px;top:33px;width:24px;height:24px;border-radius:50%;background:var(--lime);color:var(--ink);font:700 13px/24px var(--sans);text-align:center;scale:0;rotate:-90deg;transition:scale .3s var(--spring),rotate .3s var(--spring)}
+form label:has(:valid:not(:placeholder-shown))::after{scale:1;rotate:0deg}
+.wordmark{cursor:default}
+
+/* dock: each icon does its own thing */
+.dock a:active{scale:.9!important}
+.dock svg *{transform-box:fill-box;transform-origin:center}
+.dock a:nth-child(1):hover rect{animation:dk1 .5s var(--spring)}.dock a:nth-child(1):hover rect:nth-child(2){animation-delay:.05s}.dock a:nth-child(1):hover rect:nth-child(4){animation-delay:.1s}.dock a:nth-child(1):hover rect:nth-child(3){animation-delay:.15s}
+@keyframes dk1{50%{transform:scale(.55) rotate(90deg)}}
+.dock a:nth-child(2):hover path{animation:dk2 .5s var(--spring)}@keyframes dk2{50%{transform:skewX(-14deg) scaleY(.86)}}
+.dock a:nth-child(3):hover circle:nth-of-type(n+2){animation:dk3 .45s ease}@keyframes dk3{50%{transform:scaleY(.1)}}
+.dock a:nth-child(4):hover path:last-child{animation:dk4 .5s var(--out)}@keyframes dk4{45%{transform:translateY(6px);opacity:0}46%{transform:translateY(-6px);opacity:0}}
+.dock a:nth-child(5):hover svg{animation:dk5 .5s var(--spring)}@keyframes dk5{30%{rotate:-14deg}65%{rotate:12deg}}
+.dock a:nth-child(6):hover svg{animation:dk6 .5s var(--spring)}@keyframes dk6{50%{translate:0 -5px;rotate:8deg}}
+
+/* case pages */
+.cs-k{padding:7px 15px}
+.ch-toc a{padding:9px 16px}
+.js .cs-media>*,.js .bts-i,.js .gen,.js .stiles li{transition:opacity .6s,transform .8s var(--out),rotate .4s var(--spring),translate .3s var(--spring)}
+.js .pre{opacity:0;transform:translateY(40px) rotate(1deg)}
+.stiles li:hover{translate:0 -5px;rotate:-1.5deg}
+.bts .slot{transition:box-shadow .3s var(--spring),translate .3s var(--spring)}
+.bts .slot:hover{translate:-3px -3px;box-shadow:10px 10px 0 var(--ink)}
+.cmeta div{transition:translate .3s var(--spring)}.cmeta div:hover{translate:0 -4px}
+.nx-k>span[aria-hidden]{display:inline-block;animation:nudge 1.3s ease-in-out infinite}
+@keyframes nudge{50%{translate:0 .12em}}
+@media(prefers-reduced-motion:reduce){.js .pre,.js .rows>li::after,.js .hero h1.split em::before{opacity:1;transform:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@media(min-width:901px) and (max-width:1380px){.s5{right:36%;top:5%}}
+@media(max-height:830px){.hint{display:none}}
